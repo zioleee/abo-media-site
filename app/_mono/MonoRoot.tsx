@@ -142,7 +142,8 @@ export default function MonoRoot({
     else shutViewer();
   }, [shutViewer]);
   const stepViewer = useCallback((d: number) => {
-    setPv((s) => (s.open && s.list.length > 1 ? { ...s, i: (s.i + d + s.list.length) % s.list.length } : s));
+    // (d: one on or back, or several at once — the row was thrown, or a poster further along it was pressed)
+    setPv((s) => { const n = s.list.length; return s.open && n > 1 ? { ...s, i: (((s.i + d) % n) + n) % n } : s; });
   }, []);
   useEffect(() => {
     const onPop = () => { pvStep.current = false; shutViewer(); };

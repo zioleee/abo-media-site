@@ -554,9 +554,9 @@ export const HISTORY_EN: HistoryItem[] = [
     events: [
       { network: "tvN", shows: ["<Naked World History>", "<What to Do with Leftovers Season 2>"] },
       { network: "tvN STORY", shows: ["<Naked Korean History 3>"] },
-      { network: "JTBC", shows: ["<History Swindlers>", "<Love War>"] },
+      { network: "JTBC", shows: ["<Historyteller>", "<Love War>"] },
       { network: "E Channel", shows: ["<Seolrok: Four Perspectives Season 2>"] },
-      { network: "SBS", shows: ["<Hot-Blooded Basketball Team 2>"] },
+      { network: "SBS", shows: ["<Rising Eagles Season 2>"] },
       { network: "SBS Plus", shows: ["<Because I'm Solo 2>"] }
     ]
   }

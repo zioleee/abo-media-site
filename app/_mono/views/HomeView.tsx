@@ -9,6 +9,7 @@ import HomeHero from "./HomeHero";
 import HomeLineup from "./HomeLineup";
 import { ArrowUR, Poster, Tag, vars, verticalTitle } from "../parts";
 import { CHANNELS, HOME, hrefOf, type Lang } from "../content";
+import type { NoticeItem } from "../data";
 
 // a channel's name word by word: on a phone a long name takes two lines, and the band that marks the row being looked at is
 // drawn under each word (on wider windows a name keeps to one line and the band is one piece)
@@ -17,13 +18,13 @@ const words = (s: string) =>
     <Fragment key={k}><span className="wd" style={vars({ "--wi": k })}>{w}</span>{k < a.length - 1 ? " " : null}</Fragment>
   ));
 
-export default function HomeView({ lang }: { lang: Lang }) {
+export default function HomeView({ lang, news }: { lang: Lang; news?: NoticeItem[] }) {
   const h = HOME[lang];
   const ct = verticalTitle(h.ctH.map((s, i) => (i === h.ctBold ? [{ b: s }] : [s])), lang);
   return (
     <MonoRoot key={hrefOf(lang, "/")} page="home" lang={lang} path="/" motion="home">
       <main>
-        <HomeHero lang={lang} />
+        <HomeHero lang={lang} news={news} />
 
         <section className="m1-hist b-yt">
           <div className="m1-paper" aria-hidden="true" />

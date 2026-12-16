@@ -257,6 +257,7 @@ export const HOME = {
     newsLabel: "News",
     hide: "오늘 하루 보지 않기",
     close: "닫기",
+    nextNews: "다음 뉴스",
   },
   en: {
     aboutLabel: "About Us",
@@ -280,6 +281,7 @@ export const HOME = {
     newsLabel: "News",
     hide: "Hide for today",
     close: "Close",
+    nextNews: "Next news",
   },
 };
 
@@ -290,6 +292,7 @@ export const FILM_STILL = "/mono/intro-still.jpg";
  *  English page's where it had one; the others romanised or translated by us (to confirm). Links without share-tracking parameters.
  *  (이수경 경력직 and 지상렬 KCM의 대리만족 taken off the list at the user's request, 2026-12-11) */
 export const CHANNELS: { ko: string; en: string; src: string; href: string }[] = [
+  { ko: "김지수", en: "Kim Ji-soo", src: "/mono/yt/kimjisoo.jpg", href: "https://www.youtube.com/@Kimjisweety" },
   { ko: "황정음", en: "Hwang Jung-eum", src: "/mono/yt/hwangjungeum.jpg", href: "https://www.youtube.com/@jung_eum" },
   { ko: "한채아 - 채아뜰", en: "Han Chae-ah - Chaeatteul", src: "/mono/yt/hanchaea.jpg", href: "https://www.youtube.com/channel/UCUnNHwrx0aBC8Dvl5askLTg" },
   { ko: "한그루 - 그루니까 말이야", en: "Han Gru - Because It's Gru", src: "/mono/yt/hangeuru.jpg", href: "https://www.youtube.com/@guru_han_s2" },
@@ -303,21 +306,30 @@ export const HOME_WORKS = [
   "namgyeoseo-mwohage26", // 남겨서 뭐하게
   "sagikkundeul", // 史기꾼들
   "beolgeobeoseun-segyesa26", // 벌거벗은 세계사
-  "beolgeobeoseun-hanguksa2", // 벌거벗은 한국사
+  "bulgeobuteunhangooksa3", // 벌거벗은 한국사3
+  "beolgeobeoseun-hanguksa2", // 벌거벗은 한국사2
   "seollok-ne-gaji-siseon-2", // 시간추적자 셜록
   "nunan-naege-yeojaya", // 누난 내게 여자야
-  "solloraseo-sijeun2", // 솔로라서
+  "solloraseo2", // 솔로라서2
 ];
 
-/** the news notice of the main page (Korean page only). Change `id` with every new notice: it resets "오늘 하루 보지 않기" / "닫기" */
+/** the news popup of the main page (Korean page only): one article, chosen by hand. Change `id` with every new one: it resets
+ *  "오늘 하루 보지 않기" / "닫기". `image`: the article's own picture (og:image); without one the card keeps its blue ground */
+export const POPUP = {
+  id: "news-2026-12-solloraseo2",
+  date: "2026.11.16",
+  title: "[단독] \"김지수, 술 아예 안 마시더라\"…'솔로라서2' 대표 직접 밝힌 섭외 이유 [직격 인터뷰]",
+  url: "https://m.entertain.naver.com/home/article/312/0000784729",
+  image: "https://imgnews.pstatic.net/image/312/2026/11/16/0000784729_001_20261116183006938.jpg?type=w800",
+  startAt: "2026-12-16T00:00:00+09:00",
+  endAt: "2027-01-15T23:59:59+09:00",
+  seconds: 15, // it leaves by itself after this long
+};
+
+/** the news line of the main page (Korean page only): the news of the CMS, each for this long after it was entered there */
 export const NOTICE = {
-  id: "news-2026-11",
-  date: "2026.11.02",
-  title: "(주)에이비오미디어 - (주)아틀라스컴퍼니 업무협약 체결",
-  url: "https://n.news.naver.com/mnews/article/014/0005597965?sid=105",
-  startAt: "2026-11-01T00:00:00+09:00",
-  endAt: "2026-11-30T23:59:59+09:00",
-  seconds: 15, // it leaves by itself after this long (its hairline counts down)
+  months: 1,
+  seconds: 15, // the line leaves by itself after this long (its hairline counts down)
 };
 
 // ------------------------------------------------------------------ History (About)
@@ -417,11 +429,22 @@ export const HISTORY_KO: HistoryItem[] = [
           "<한끼합쇼>"
         ]
       },
-      { network: "SBS플러스", shows: ["<솔로라서 시즌2>"] },
+      { network: "SBS플러스", shows: ["<솔로라서>"] },
       { network: "LG유플러스", shows: ["<내편하자 시즌4>"] },
       { network: "MBN", shows: ["<이장우의 두유노집밥>"] },
       { network: "KBS Joy", shows: ["<오래된 만남 추구 시즌 1,2>"] },
       { network: "KBS", shows: ["<누난 내게 여자야>", "<배달 왔수다>"] }
+    ]
+  },
+  {
+    year: "2026",
+    events: [
+      { network: "tvN", shows: ["<벌거벗은 세계사>", "<남겨서 뭐하게? 시즌2>"] },
+      { network: "tvN STORY", shows: ["<벌거벗은 한국사3>"] },
+      { network: "JTBC", shows: ["<사기꾼들>", "<연애전쟁>"] },
+      { network: "E채널", shows: ["<설록 : 네 가지 시선 시즌2>"] },
+      { network: "SBS", shows: ["<열혈농구단2>"] },
+      { network: "SBS Plus", shows: ["<솔로라서2>"] }
     ]
   }
 ];
@@ -492,7 +515,7 @@ export const HISTORY_EN: HistoryItem[] = [
       { network: "TV Chosun", shows: ["<Song Seung-hwan's Invitation>"] },
       { network: "U+ Mobile TV", shows: ["<Let's Be on Your Side 3>"] },
       { network: "E Channel", shows: ["<Seolrok: Four Perspectives>"] },
-      { network: "SBS Plus", shows: ["<Because I'm Slow>"] },
+      { network: "SBS Plus", shows: ["<Because I'm Solo>"] },
       { network: "tvN", shows: ["<One Unusual History Meal>"] },
       { network: "tvN STORY", shows: ["<Can I Love Now>"] }
     ]
@@ -519,11 +542,22 @@ export const HISTORY_EN: HistoryItem[] = [
           "<Let's Do It Together>"
         ]
       },
-      { network: "SBS Plus", shows: ["<Because I'm Solo Season 2>"] },
+      { network: "SBS Plus", shows: ["<Because I'm Solo>"] },
       { network: "LG U+", shows: ["<Let's Be on Your Side Season 4>"] },
       { network: "MBN", shows: ["<Lee Jang-woo's Do You Know Home Cooking>"] },
       { network: "KBS Joy", shows: ["<Looking for Old Meetings Season 1,2>"] },
       { network: "KBS", shows: ["<Sister, You're a Woman to Me>", "<Delivery Came>"] }
+    ]
+  },
+  {
+    year: "2026",
+    events: [
+      { network: "tvN", shows: ["<Naked World History>", "<What to Do with Leftovers Season 2>"] },
+      { network: "tvN STORY", shows: ["<Naked Korean History 3>"] },
+      { network: "JTBC", shows: ["<History Swindlers>", "<Love War>"] },
+      { network: "E Channel", shows: ["<Seolrok: Four Perspectives Season 2>"] },
+      { network: "SBS", shows: ["<Hot-Blooded Basketball Team 2>"] },
+      { network: "SBS Plus", shows: ["<Because I'm Solo 2>"] }
     ]
   }
 ];

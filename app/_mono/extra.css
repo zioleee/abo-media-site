@@ -440,33 +440,18 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
    The line is two hairlines side by side, blue outside the O and white inside it: on the white page only the blue one
    shows, on the blue lineup only the white one, on a poster whichever it needs. (--hl: a hairline as fine as the page's
    borders, from motion/pointer.js.)
-   It comes as the ring did (which had it from counter-digital.jp's): it fades in over .3 s while a smaller one grows
-   from 30 % into it; then a soft glow leaves it outward (white on a blue part of the page, blue on a white one). The
-   glow is kept weaker than the ring's was: a frame with straight sides shows it more than a circle does. (2026-12-21:
-   the first one came out as a hard band more than twice as strong as the ring's, and the user felt it flash. Measured
-   on a dark poster — how much the picture round the pointer changes at the glow's height, mean / at its strongest
-   point: the ring 0.89 / 39, that first O 2.13 / 108, this one 0.75 / 22.) */
-.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;color:#1c7a9e}
-.cur[data-tone=dark]{color:#fff}
+   It only fades in and out (.3 s); nothing else moves. (2026-12-21: the ring had come as counter-digital.jp's does, a
+   smaller one growing into it and then a soft glow leaving it outward. On the O that read as a flash; of that way, the
+   same without the glow, and none, the user chose none.)
+   (overflow: visible — the blue hairline lies just outside the O, and the O's top and bottom are the svg's own edges) */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none}
 .cur-o{position:absolute;left:0;top:0;will-change:transform}
 .cur-s{position:absolute;height:var(--h,106px);width:var(--h,106px);left:calc(var(--h,106px) * -.5);top:calc(var(--h,106px) * -.5);overflow:visible;opacity:0;transition:opacity .3s cubic-bezier(.165,.84,.44,1)}
 .cur.on .cur-s{opacity:1}
 .cur-s path{fill:none;stroke-linejoin:round}
-.cur-s .k,.cur-s .w,.cur-s .s path{vector-effect:non-scaling-stroke}
+.cur-s .k,.cur-s .w{vector-effect:non-scaling-stroke}
 .cur-s .k{stroke:#1c7a9e;stroke-width:calc(2 * var(--hl,1px))}
 .cur-s .w{stroke:rgba(255,255,255,.9);stroke-width:calc(2 * var(--hl,1px))}
-.cur-s .s,.cur-s .g{opacity:0}
-.cur-s .s path{stroke:rgba(255,255,255,.9);stroke-width:var(--hl,1px)}
-/* (the glow's line: 26 of the logo's 963 units — 2.9 px when the mark is 106 px tall — blurred by the svg's filter) */
-.cur-s .g path{stroke:currentColor;stroke-width:26px}
-.cur.on .cur-s .s{animation:cur-in .3s cubic-bezier(.25,.46,.45,.94) forwards}
-@keyframes cur-in{0%{opacity:0;transform:scale(.3)}99.99%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
-.cur.on .cur-s .g{animation:cur-glow .6s cubic-bezier(.215,.61,.355,1) .3s forwards}
-@keyframes cur-glow{0%{opacity:0;transform:scale(1)}30%{opacity:.34}100%{opacity:0;transform:scale(1.12)}}
-/* TRIAL (2026-12-21, the user is choosing how the frame comes; .cur[data-in] from motion/pointer.js): grow — no glow;
-   plain — no glow and no smaller one growing, the frame only fades in. When the choice is made the others go. */
-.cur[data-in] .cur-s .g{display:none}
-.cur[data-in=plain] .cur-s .s{display:none}
 
 /* ---------- between two pages: the sheet sweeps across the window (PageSheet.tsx) ----------
    The phone menu's sheet once more: in from the left with the logo's lean, out on the right. */

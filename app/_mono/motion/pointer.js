@@ -5,25 +5,15 @@
 //
 // History: 2026-11-14 a filled chip that said "View", then an outline of the logo's O with a plus (neither pleased), then
 // a thin ring after the one on counter-digital.jp. 2026-12-20 the user asked for a mark in the logo's own shape, as
-// brands do; of a small solid logo beside the pointer and the O as a frame round it he chose the O (2026-12-21). It
-// moves as the ring did: there in a fifth of a second (counter's: gsap.quickTo, .2 s, power2.out).
+// brands do; of a small solid logo beside the pointer and the O as a frame round it he chose the O (2026-12-21), and
+// that it should only fade in (extra.css), with nothing else moving. It moves as the ring did: there in a fifth of a
+// second (counter's: gsap.quickTo, .2 s, power2.out).
 export default function pointerMotion({ root, on, X }) {
   const el = document.querySelector('.cur');
   const fine = !!window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   if (!el || !fine) return;
   const ring = el.querySelector('.cur-o');
   if (!ring) return;
-  // TRIAL (2026-12-21, the user is choosing how the frame comes): ?cur=soft | grow | plain in the address says which,
-  // and the choice holds for the visit. When the choice is made the others go (here and in extra.css).
-  //   soft   (when nothing is said) a smaller one grows into it, then a soft glow leaves it
-  //   grow   a smaller one grows into it; no glow
-  //   plain  it only fades in: nothing else moves
-  try {
-    const q = new URLSearchParams(window.location.search).get('cur');
-    if (q && /^(soft|grow|plain)$/.test(q)) window.sessionStorage.setItem('abo-cur', q);
-    const v = window.sessionStorage.getItem('abo-cur');
-    if (v === 'grow' || v === 'plain') el.setAttribute('data-in', v); else el.removeAttribute('data-in');
-  } catch (e) { /* no storage: as when nothing is said */ }
   // Hairlines as fine as the page's own (a border is one screen dot wide until the screen has two dots to a pixel), and
   // the frame on whole screen dots — its height an even number of them, its place a whole number — so that its level
   // lines are as crisp as its leaning ones on a screen scaled 125, 150 or 175 %.
@@ -42,11 +32,7 @@ export default function pointerMotion({ root, on, X }) {
   const set = (t) => {
     if (t === target) return;
     target = t;
-    if (t) {
-      // the glow that leaves the frame: white on a blue part of the page, blue on a white one
-      el.setAttribute('data-tone', t.closest('.b-lu, .m1-nums, [data-tone="dark"]') ? 'dark' : 'light');
-      el.classList.add('on');
-    } else el.classList.remove('on');
+    if (t) el.classList.add('on'); else el.classList.remove('on');
   };
   on(window, 'mousemove', (e) => {
     tx = e.clientX; ty = e.clientY;

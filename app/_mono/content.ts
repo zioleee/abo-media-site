@@ -299,7 +299,9 @@ export const CHANNELS: { ko: string; en: string; src: string; href: string }[] =
   { ko: "헬로민영", en: "Hello Minyoung", src: "/mono/yt/minyoung.jpg", href: "https://www.youtube.com/@hello_minyoung" },
 ];
 
-/** the works the main page shows, in this order (the rest stay on the Works page) */
+/** the works the main page shows, in this order (the rest stay on the Works page). A list chosen by hand (since 2026-07):
+ *  a work entered in the CMS comes on the main page only once its slug is added here, whatever its year.
+ *  (벌거벗은 한국사2, a 2025 work on the Works page, taken off at the user's request, 2026-12-20) */
 export const HOME_WORKS = [
   "yeonaejeonjaeng", // 연애전쟁
   "yeolhyeolnonggudan2", // 열혈농구단2
@@ -307,13 +309,13 @@ export const HOME_WORKS = [
   "sagikkundeul", // 史기꾼들
   "beolgeobeoseun-segyesa26", // 벌거벗은 세계사
   "bulgeobuteunhangooksa3", // 벌거벗은 한국사3
-  "beolgeobeoseun-hanguksa2", // 벌거벗은 한국사2
   "seollok-ne-gaji-siseon-2", // 시간추적자 셜록
   "nunan-naege-yeojaya", // 누난 내게 여자야
   "solloraseo2", // 솔로라서2
 ];
 
-/** the news popup of the main page (Korean page only): one article, chosen by hand. Change `id` with every new one: it resets
+/** the news popup of the main page (Korean page only; not on the page since 2026-12-20 — see app/page.tsx): one article,
+ *  chosen by hand. Change `id` with every new one: it resets
  *  "오늘 하루 보지 않기" / "닫기". `image`: the article's own picture (og:image); without one the card keeps its blue ground */
 export const POPUP = {
   id: "news-2026-12-solloraseo2",

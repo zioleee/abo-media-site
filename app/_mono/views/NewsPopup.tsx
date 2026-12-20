@@ -3,7 +3,8 @@
 // lower right corner — on a phone at the foot of the window. The card of 2026-11, in this design's language. "오늘 하루
 // 보지 않기" hides it for the day, "닫기" until the window is closed; by itself it leaves after its fifteen seconds,
 // counted on the hairline under the picture (waits while the mouse rests on the card or the keyboard is in it). It stands
-// outside the page's root, which would otherwise hold a fixed box.
+// outside the page's root, which would otherwise hold a fixed box. (Not on the main page since 2026-12-20, at the user's
+// request: see app/page.tsx.)
 import { useEffect, useRef, useState } from "react";
 import { HOME, POPUP } from "../content";
 import { POPUP_EVENT } from "./HomeNews";

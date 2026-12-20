@@ -1,7 +1,7 @@
 // What the pages read from the CMS (Hygraph). The queries and the way they are run are the live site's:
 // works are read in the browser on every visit, news on the server.
 import { GraphQLClient, gql } from "graphql-request";
-import { H2W } from "./content";
+import { H2W, NOTICE } from "./content";
 
 const endpoint = process.env.NEXT_PUBLIC_HYGRAPH_ENDPOINT ?? "";
 const token = process.env.NEXT_PUBLIC_HYGRAPH_TOKEN ?? "";
@@ -134,6 +134,41 @@ export async function getNewsItems(): Promise<NewsItem[]> {
     return data.newsItems ?? [];
   } catch (e) {
     console.error("Failed to fetch newsItems:", e);
+    return [];
+  }
+}
+
+export type NoticeItem = Omit<NewsItem, "coverImage"> & { createdAt: string };
+
+const NEWS_NOTICES = gql`
+  query NewsNotices {
+    newsItems(orderBy: createdAt_DESC, first: 10) {
+      id
+      title
+      slug
+      externalUrl
+      publishedDate
+      createdAt
+    }
+  }
+`;
+
+/** still within its time on the main page (counted from the day it was entered in the CMS, not from the article's date) */
+export function isCurrent(n: NoticeItem) {
+  const end = new Date(n.createdAt);
+  end.setMonth(end.getMonth() + NOTICE.months);
+  return Date.now() < end.getTime();
+}
+
+/** the news line of the main page, last entered first */
+export async function getNotices(): Promise<NoticeItem[]> {
+  const c = client();
+  if (!c) return [];
+  try {
+    const data = await c.request<{ newsItems: NoticeItem[] }>(NEWS_NOTICES);
+    return (data.newsItems ?? []).filter(isCurrent);
+  } catch (e) {
+    console.error("Failed to fetch news notices:", e);
     return [];
   }
 }

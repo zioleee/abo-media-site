@@ -1,49 +1,60 @@
 "use client";
-// The news notice of the main page, as a line at the foot of the first screen (Korean page only). Same rules as the
-// popup it replaces: shown between its dates; "오늘 하루 보지 않기" hides it for the day, "닫기" until the window is
-// closed (the same storage keys, so whoever hid the popup today does not see the line); by itself it leaves after its
-// fifteen seconds — counted on its own hairline, which waits while the pointer rests on the line or it holds the focus.
+// The news line at the foot of the main page's first screen (Korean page only): the news entered in the CMS within the
+// last month (NOTICE), the last entered first; with more than one, a small arrow goes on to the next. "오늘 하루 보지
+// 않기" hides the line for the day, "닫기" until the window is closed — both until a newer article comes in; by itself it
+// leaves after its fifteen seconds — counted on its own hairline, which waits while the pointer rests on the line or the
+// keyboard is in it, and starts over with each article.
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUR } from "../parts";
-import { HOME, NOTICE, type Lang } from "../content";
+import { ArrowR, ArrowUR } from "../parts";
+import { HOME, NOTICE, hrefOf, type Lang } from "../content";
+import { dateParts, isCurrent, type NoticeItem } from "../data";
 
-const STORAGE_KEY = `abo-popup-hide:${NOTICE.id}`; // 오늘 하루 보지 않기 (localStorage)
-const SESSION_KEY = `abo-popup-closed:${NOTICE.id}`; // 닫기 → until the window is closed (sessionStorage)
+const storageKey = (id: string) => `abo-popup-hide:${id}`; // 오늘 하루 보지 않기 (localStorage)
+const sessionKey = (id: string) => `abo-popup-closed:${id}`; // 닫기 → until the window is closed (sessionStorage)
+const NONE: NoticeItem[] = [];
+export const POPUP_EVENT = "abo:popup"; // the news popup has come (detail: true) or gone (false)
 
 function todayKST() {
   return new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
 }
 
-function due() {
-  const now = Date.now();
-  if (now < Date.parse(NOTICE.startAt) || now > Date.parse(NOTICE.endAt)) return false;
+function hidden(id: string) {
   try {
-    if (localStorage.getItem(STORAGE_KEY) === todayKST()) return false;
-    if (sessionStorage.getItem(SESSION_KEY)) return false;
+    if (localStorage.getItem(storageKey(id)) === todayKST()) return true;
+    if (sessionStorage.getItem(sessionKey(id))) return true;
   } catch {}
-  return true;
+  return false;
 }
 
-export default function HomeNews({ lang }: { lang: Lang }) {
+export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: NoticeItem[] }) {
   const h = HOME[lang];
+  const [list, setList] = useState(news);
+  const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
   const line = useRef<HTMLSpanElement>(null);
   const anim = useRef<Animation | null>(null);
-  const holds = useRef({ hover: false, focus: false });
+  const holds = useRef({ hover: false, focus: false, popup: false });
+  const moved = useRef(false); // the arrow has been used: the first screen has long come in
+  const newest = news[0]?.id;
 
+  // (the page may have been made some hours ago: what has run out since is left out here)
   useEffect(() => {
-    if (lang === "ko" && due()) setOn(true);
-  }, [lang]);
+    const due = news.filter(isCurrent);
+    if (lang !== "ko" || !due.length || hidden(due[0].id)) return;
+    setList(due);
+    setOn(true);
+  }, [lang, news]);
 
   const dismiss = useCallback((storage: "local" | "session" | "none") => {
     try {
-      if (storage === "local") localStorage.setItem(STORAGE_KEY, todayKST());
-      else if (storage === "session") sessionStorage.setItem(SESSION_KEY, "1");
+      if (newest && storage === "local") localStorage.setItem(storageKey(newest), todayKST());
+      else if (newest && storage === "session") sessionStorage.setItem(sessionKey(newest), "1");
     } catch {}
     setOn(false);
-  }, []);
+  }, [newest]);
 
-  // the countdown starts once the line has come in with the first screen
+  // the countdown starts once the line has come in with the first screen, and over again with the next article
   useEffect(() => {
     const pl = line.current;
     if (!on || !pl || typeof pl.animate !== "function") return;
@@ -51,46 +62,63 @@ export default function HomeNews({ lang }: { lang: Lang }) {
     const t = window.setTimeout(() => {
       const a = pl.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: NOTICE.seconds * 1000, easing: "linear", fill: "forwards" });
       a.onfinish = () => dismiss("none");
-      if (holds.current.hover || holds.current.focus) a.pause();
+      if (Object.values(holds.current).some(Boolean)) a.pause();
       anim.current = a;
-    }, still ? 800 : 3200);
+    }, moved.current ? 0 : still ? 800 : 3200);
     return () => {
       window.clearTimeout(t);
       if (anim.current) { anim.current.onfinish = null; anim.current.cancel(); anim.current = null; }
     };
-  }, [on, dismiss]);
+  }, [on, i, dismiss]);
 
-  const hold = (key: "hover" | "focus", v: boolean) => {
+  const hold = useCallback((key: "hover" | "focus" | "popup", v: boolean) => {
     holds.current[key] = v;
     const a = anim.current;
     if (!a) return;
-    if (holds.current.hover || holds.current.focus) a.pause();
+    if (Object.values(holds.current).some(Boolean)) a.pause();
     else if (a.playState === "paused") a.play();
+  }, []);
+  // the popup stands over this line on a phone: the countdown waits for it to go
+  useEffect(() => {
+    const onPopup = (e: Event) => hold("popup", (e as CustomEvent<boolean>).detail);
+    window.addEventListener(POPUP_EVENT, onPopup);
+    return () => window.removeEventListener(POPUP_EVENT, onPopup);
+  }, [hold]);
+  const next = () => {
+    moved.current = true;
+    setI((k) => (k + 1) % list.length);
   };
 
-  if (lang !== "ko") {
+  const n = list[i];
+  if (lang !== "ko" || !n) {
     return <div className="b-news off"><i className="pl" aria-hidden="true" style={{ transform: "scaleX(0)" }} /></div>;
   }
-  const words = NOTICE.title.split(" ");
+  const words = n.title.trim().split(/\s+/);
+  const d = dateParts(n.publishedDate);
+  const url = (n.externalUrl ?? "").trim();
+  const inner = (
+    <>
+      <span>{words.slice(0, -2).join(" ")} <span className="nb">{words.slice(-2).join(" ")}</span></span>
+      <ArrowUR />
+    </>
+  );
   return (
     <div
       className={"b-news" + (on ? "" : " off")}
       inert={!on || undefined}
-      onMouseEnter={() => hold("hover", true)}
-      onMouseLeave={() => hold("hover", false)}
-      onFocus={() => hold("focus", true)}
+      onPointerEnter={(e) => { if (e.pointerType === "mouse") hold("hover", true); }}
+      onPointerLeave={() => hold("hover", false)}
+      onFocus={(e) => hold("focus", e.target.matches(":focus-visible"))}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node | null)) hold("focus", false); }}
     >
       <i ref={line} className="pl" aria-hidden="true" style={on ? undefined : { transform: "scaleX(0)" }} />
       <span className="lb">{h.newsLabel}</span>
-      <span className="dt">{NOTICE.date}</span>
-      <span className="tw">
-        <a href={NOTICE.url} target="_blank" rel="noopener noreferrer">
-          <span>{words.slice(0, -2).join(" ")} <span className="nb">{words.slice(-2).join(" ")}</span></span>
-          <ArrowUR />
-        </a>
+      {d && <span className="dt">{d.y}.{d.m}.{d.d}</span>}
+      <span className="tw" aria-live="polite">
+        {url ? <a href={url} target="_blank" rel="noopener noreferrer">{inner}</a> : <Link href={hrefOf(lang, `/news/${n.slug}`)}>{inner}</Link>}
       </span>
       <span className="sp" />
+      {list.length > 1 && <button type="button" className="nx" aria-label={h.nextNews} onClick={next}><ArrowR /></button>}
       <button type="button" onClick={() => dismiss("local")}>{h.hide}</button>
       <button type="button" className="x" onClick={() => dismiss("session")}>{h.close}</button>
     </div>

@@ -25,6 +25,9 @@ export function Tag({ text, cls = "", ...rest }: { text: string; cls?: string } 
 export const ArrowD = () => (
   <svg width="14" height="18" viewBox="0 0 14 18" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M7 0v16M1 10l6 6 6-6" /></svg>
 );
+export const ArrowR = () => (
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M0 6h14.5M9.5 1l5 5-5 5" /></svg>
+);
 // (The arrow is drawn twice: the second waits outside the drawing, lower left. Under the pointer the first leaves through
 // the upper right corner and the second comes in after it — extra.css; the drawing's own edge cuts both.)
 export const ArrowUR = () => (

@@ -8,11 +8,12 @@ import Header from "../Header";
 import HomeNews from "./HomeNews";
 import { ArrowD, Tag, vars } from "../parts";
 import { FILM, HOME, type Lang } from "../content";
+import type { NoticeItem } from "../data";
 import { MARK_CLIP } from "../marks";
 
 const CUT = 28.15; // the film closes on the company's logo: inside the mark that would be the logo within the logo, so there it starts over before it
 
-export default function HomeHero({ lang }: { lang: Lang }) {
+export default function HomeHero({ lang, news }: { lang: Lang; news?: NoticeItem[] }) {
   const h = HOME[lang];
   const film = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
@@ -70,7 +71,7 @@ export default function HomeHero({ lang }: { lang: Lang }) {
             </h1>
           </div>
           <p className="m1-cue" aria-hidden="true">Scroll<i><ArrowD /></i></p>
-          <HomeNews lang={lang} />
+          <HomeNews lang={lang} news={news} />
         </div>
       </div>
     </section>

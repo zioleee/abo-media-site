@@ -26,7 +26,7 @@ export default function PointerMark() {
         <svg className="cur-m" viewBox={MARK.viewBox} focusable="false">
           {(["A", "B", "O"] as G[]).map((g, i) => {
             const [x, y] = mid(g);
-            return <g key={g} style={vars({ "--org": `${x}px ${y}px`, "--dl": `${(i * 0.05).toFixed(2)}s` })}><path d={FORMS[g].d} /></g>;
+            return <g key={g} style={vars({ "--org": `${x}px ${y}px`, "--dl": `${(i * 0.04).toFixed(2)}s` })}><path d={FORMS[g].d} /></g>;
           })}
         </svg>
       </div>

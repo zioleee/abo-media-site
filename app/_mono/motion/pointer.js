@@ -9,12 +9,12 @@
 //
 // TRIAL (2026-12-20, the user is choosing): three marks, one shown — ?cur=logo | o | ring in the address says which, and
 // the choice holds for the visit ("logo" when nothing is said). When the choice is made the other two go.
-//   logo  a small solid copy of the whole mark beside the pointer (to its lower right; on the other side where the
-//         window ends). It keeps close to the pointer: there in 0.08 s.
+//   logo  a small solid copy of the whole mark beside the pointer (to its right, a little below; on the other side
+//         where the window ends). It keeps close to the pointer: there in 0.06 s.
 //   o     the logo's O as a hairline frame round the pointer, there in a fifth of a second
 //   ring  the ring: a circle round the pointer, there in a fifth of a second (theirs: gsap.quickTo, .2 s, power2.out)
 const MARKS = {
-  logo: { T: 0.08, at: [17, 20] },
+  logo: { T: 0.06, at: [18, 12] },
   o: { T: 0.2, k: 0.66 },
   ring: { T: 0.2 },
 };
@@ -49,13 +49,16 @@ export default function pointerMotion({ root, on, X }) {
   // where the pointer is (tx, ty), where the mark is (x, y), and the move it is making: from (fx, fy), begun at t0;
   // now: the time of the last frame (the engine's clock, in seconds). (ax, ay): where the mark sits from the pointer
   let tx = 0, ty = 0, x = 0, y = 0, fx = 0, fy = 0, t0 = 0, now = 0, seen = false, inside = true, target = null, n = 0;
-  let ax = 0, ay = 0;
+  let ax = 0, ay = 0, left = false, up = false;
   const side = () => {
     if (!M.at) return;
     if (!mw) { const b = ring.firstElementChild.getBoundingClientRect(); mw = b.width; mh = b.height; }
-    // to the pointer's lower right; where the window ends, on the other side of it
-    ax = tx + M.at[0] + mw > window.innerWidth - 10 ? -(mw + 10) : M.at[0];
-    ay = ty + M.at[1] + mh > window.innerHeight - 8 ? -(mh + 8) : M.at[1];
+    // to the pointer's right, a little below; where the window ends, on the other side of it. (It comes back only
+    // when there is room to spare — 24 px — so that it does not flicker from side to side at the edge.)
+    const rx = window.innerWidth - 10 - (tx + M.at[0] + mw), ry = window.innerHeight - 8 - (ty + M.at[1] + mh);
+    left = left ? rx < 24 : rx < 0; up = up ? ry < 24 : ry < 0;
+    ax = left ? -(mw + 10) : M.at[0];
+    ay = up ? -(mh + 8) : M.at[1];
   };
   const set = (t) => {
     if (t === target) return;

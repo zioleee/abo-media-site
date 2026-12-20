@@ -443,15 +443,15 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .cur[data-v=logo] .cur-o[data-k=logo],.cur[data-v=o] .cur-o[data-k=o],.cur[data-v=ring] .cur-o[data-k=ring]{display:block}
 
 /* logo — a small solid copy of the whole mark beside the pointer, as a channel's logo sits in the corner of its picture:
-   as tall as 1.5 % of the window is wide (17 to 26 px; the mark in the header is a little larger). White, with a
-   hairline of the page's blue round each form and a soft shadow, so that it reads on any poster, on the white page and
-   on the blue lineup. (The hairline is the outer half of a stroke drawn under the fill.) It comes up form by form — A,
-   B, O, a twentieth of a second apart, each growing from its own middle — and goes out as one. */
-.cur-m{position:absolute;left:0;top:0;--mh:clamp(17px,1.5vw,26px);height:var(--mh);width:calc(var(--mh) * 2.9159);overflow:visible;opacity:0;transition:opacity .2s linear;filter:drop-shadow(0 1px 5px rgba(6,40,56,.3))}
+   as tall as 1.25 % of the window is wide (16 to 21 px; smaller than the mark in the header). Flat: white, with a
+   hairline of the page's blue round each form, so that it reads on any poster, on the white page and on the blue
+   lineup — no shadow, which made a sticker of it. (The hairline is the outer half of a stroke drawn under the fill.)
+   It comes up form by form — A, B, O, 40 ms apart, each growing a little from its own middle — and goes out as one. */
+.cur-m{position:absolute;left:0;top:0;--mh:clamp(16px,1.25vw,21px);height:var(--mh);width:calc(var(--mh) * 2.9159);overflow:visible;opacity:0;transition:opacity .12s linear}
 .cur.on .cur-m{opacity:1}
-.cur-m path{vector-effect:non-scaling-stroke;paint-order:stroke fill;fill:#fff;stroke:#1c7a9e;stroke-width:calc(2 * var(--hl,1px));stroke-linejoin:round}
-.cur-m g{transform-origin:var(--org);transform:scale(.4);opacity:0;transition:transform 0s linear .2s,opacity .2s linear}
-.cur.on .cur-m g{transform:none;opacity:1;transition:transform .55s cubic-bezier(.19,1,.22,1) var(--dl),opacity .18s linear var(--dl)}
+.cur-m path{vector-effect:non-scaling-stroke;paint-order:stroke fill;fill:#fff;fill-opacity:.96;stroke:#1c7a9e;stroke-opacity:.92;stroke-width:calc(2 * var(--hl,1px));stroke-linejoin:round}
+.cur-m g{transform-origin:var(--org);transform:scale(.7);opacity:0;transition:transform 0s linear .12s,opacity .12s linear}
+.cur.on .cur-m g{transform:none;opacity:1;transition:transform .4s cubic-bezier(.19,1,.22,1) var(--dl),opacity .12s linear var(--dl)}
 
 /* o — the logo's O as a frame round the pointer: the ring's manner in the logo's own form. 0.66 of the ring's measure
    tall (--h, set by motion/pointer.js on whole screen dots), two hairlines side by side, blue outside and white inside —

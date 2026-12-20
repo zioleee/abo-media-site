@@ -434,28 +434,24 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .pv-card.wipe,.pv-ln p > span,.pv-ln h2 > span{animation:none!important}
 }
 
-/* ---------- the ring around the pointer over a poster that opens large (motion/pointer.js) ----------
-   After counter-digital.jp's, as the user asked: a circle an eighth of the window wide (theirs is 11.25 rem of a root that
-   is 1/90 of the window, up to 216 px), a hairline, centred on the pointer. It fades in over .3 s while a smaller ring
-   grows from 30 % into it; then a soft glow leaves it outward. The browser's own pointer stays.
-   Theirs is one line in their orange, which shows on any picture. Ours is the page's blue, which a dark poster swallows:
-   so the line is two hairlines side by side, blue outside and white inside — on the white page only the blue one shows,
-   on the blue lineup only the white one, on a poster whichever it needs. (Both are borders: a border is drawn on whole
-   screen dots at any display scale, which a shadow is not.)
-   (The two extra rings are measured from the inside of the blue line: + 2 px is its outside.) */
-.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;color:#1c7a9e}
-.cur[data-tone=dark]{color:#fff}
+/* ---------- the mark round the pointer over a poster that opens large (PointerMark.tsx, motion/pointer.js) ----------
+   The logo's O as a hairline frame, its middle on the pointer; the browser's own pointer stays. It is 0.66 of what the
+   ring before it measured: 84 to 143 px tall (--h, set by motion/pointer.js on whole screen dots).
+   The line is two hairlines side by side, blue outside the O and white inside it: on the white page only the blue one
+   shows, on the blue lineup only the white one, on a poster whichever it needs. (--hl: a hairline as fine as the page's
+   borders, from motion/pointer.js.)
+   It only fades in and out (.3 s); nothing else moves. (2026-12-21: the ring had come as counter-digital.jp's does, a
+   smaller one growing into it and then a soft glow leaving it outward. On the O that read as a flash; of that way, the
+   same without the glow, and none, the user chose none.)
+   (overflow: visible — the blue hairline lies just outside the O, and the O's top and bottom are the svg's own edges) */
+.cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none}
 .cur-o{position:absolute;left:0;top:0;will-change:transform}
-.cur-o i,.cur-o b,.cur-o i::before{box-sizing:border-box;border:1px solid #1c7a9e;border-radius:50%}
-.cur-o i{position:absolute;--d:clamp(128px,12.5vw,216px);left:calc(var(--d) * -.5);top:calc(var(--d) * -.5);width:var(--d);height:var(--d);opacity:0;transition:opacity .3s cubic-bezier(.165,.84,.44,1)}
-.cur.on .cur-o i{opacity:1}
-.cur-o b{position:absolute;inset:0;border-color:rgba(255,255,255,.9)}
-.cur-o i::before,.cur-o i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.cur-o i::before{width:30%;height:30%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);opacity:0}
-.cur.on .cur-o i::before{animation:cur-ring .3s cubic-bezier(.25,.46,.45,.94) forwards}
-@keyframes cur-ring{0%{opacity:0;width:30%;height:30%}99.99%{opacity:1;width:calc(100% + 2px);height:calc(100% + 2px)}100%{opacity:0;width:calc(100% + 2px);height:calc(100% + 2px)}}
-.cur-o i::after{width:calc(100% + 2px);height:calc(100% + 2px);border-radius:50%;box-shadow:inset 0 0 0 0 currentColor}
-.cur.on .cur-o i::after{width:115%;height:115%;box-shadow:inset 0 0 15px 2px currentColor;opacity:0;transition:width .6s cubic-bezier(.215,.61,.355,1) .3s,height .6s cubic-bezier(.215,.61,.355,1) .3s,box-shadow .6s cubic-bezier(.215,.61,.355,1) .3s,opacity .6s cubic-bezier(.215,.61,.355,1) .3s}
+.cur-s{position:absolute;height:var(--h,106px);width:var(--h,106px);left:calc(var(--h,106px) * -.5);top:calc(var(--h,106px) * -.5);overflow:visible;opacity:0;transition:opacity .3s cubic-bezier(.165,.84,.44,1)}
+.cur.on .cur-s{opacity:1}
+.cur-s path{fill:none;stroke-linejoin:round}
+.cur-s .k,.cur-s .w{vector-effect:non-scaling-stroke}
+.cur-s .k{stroke:#1c7a9e;stroke-width:calc(2 * var(--hl,1px))}
+.cur-s .w{stroke:rgba(255,255,255,.9);stroke-width:calc(2 * var(--hl,1px))}
 
 /* ---------- between two pages: the sheet sweeps across the window (PageSheet.tsx) ----------
    The phone menu's sheet once more: in from the left with the logo's lean, out on the right. */

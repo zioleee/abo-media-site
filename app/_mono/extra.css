@@ -434,59 +434,35 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .pv-card.wipe,.pv-ln p > span,.pv-ln h2 > span{animation:none!important}
 }
 
-/* ---------- the mark at the pointer over a poster that opens large (PointerMark.tsx, motion/pointer.js) ----------
-   TRIAL (2026-12-20, the user is choosing): three marks, one shown — .cur[data-v] says which (motion/pointer.js).
-   The browser's own pointer stays with all three. */
+/* ---------- the mark round the pointer over a poster that opens large (PointerMark.tsx, motion/pointer.js) ----------
+   The logo's O as a hairline frame, its middle on the pointer; the browser's own pointer stays. It is 0.66 of what the
+   ring before it measured: 84 to 143 px tall (--h, set by motion/pointer.js on whole screen dots).
+   The line is two hairlines side by side, blue outside the O and white inside it: on the white page only the blue one
+   shows, on the blue lineup only the white one, on a poster whichever it needs. (--hl: a hairline as fine as the page's
+   borders, from motion/pointer.js.)
+   It comes as the ring did (which had it from counter-digital.jp's): it fades in over .3 s while a smaller one grows
+   from 30 % into it; then a soft glow leaves it outward (white on a blue part of the page, blue on a white one). The
+   glow is kept weaker than the ring's was: a frame with straight sides shows it more than a circle does. (2026-12-21:
+   the first one came out as a hard band more than twice as strong as the ring's, and the user felt it flash. Measured
+   on a dark poster — how much the picture round the pointer changes at the glow's height, mean / at its strongest
+   point: the ring 0.89 / 39, that first O 2.13 / 108, this one 0.75 / 22.) */
 .cur{position:fixed;left:0;top:0;z-index:95;pointer-events:none;color:#1c7a9e}
 .cur[data-tone=dark]{color:#fff}
-.cur-o{position:absolute;left:0;top:0;display:none;will-change:transform}
-.cur[data-v=logo] .cur-o[data-k=logo],.cur[data-v=o] .cur-o[data-k=o],.cur[data-v=ring] .cur-o[data-k=ring]{display:block}
-
-/* logo — a small solid copy of the whole mark beside the pointer, as a channel's logo sits in the corner of its picture:
-   as tall as 1.25 % of the window is wide (16 to 21 px; smaller than the mark in the header). Flat: white, with a
-   hairline of the page's blue round each form, so that it reads on any poster, on the white page and on the blue
-   lineup — no shadow, which made a sticker of it. (The hairline is the outer half of a stroke drawn under the fill.)
-   It comes up form by form — A, B, O, 40 ms apart, each growing a little from its own middle — and goes out as one. */
-.cur-m{position:absolute;left:0;top:0;--mh:clamp(16px,1.25vw,21px);height:var(--mh);width:calc(var(--mh) * 2.9159);overflow:visible;opacity:0;transition:opacity .12s linear}
-.cur.on .cur-m{opacity:1}
-.cur-m path{vector-effect:non-scaling-stroke;paint-order:stroke fill;fill:#fff;fill-opacity:.96;stroke:#1c7a9e;stroke-opacity:.92;stroke-width:calc(2 * var(--hl,1px));stroke-linejoin:round}
-.cur-m g{transform-origin:var(--org);transform:scale(.7);opacity:0;transition:transform 0s linear .12s,opacity .12s linear}
-.cur.on .cur-m g{transform:none;opacity:1;transition:transform .4s cubic-bezier(.19,1,.22,1) var(--dl),opacity .12s linear var(--dl)}
-
-/* o — the logo's O as a frame round the pointer: the ring's manner in the logo's own form. 0.66 of the ring's measure
-   tall (--h, set by motion/pointer.js on whole screen dots), two hairlines side by side, blue outside and white inside —
-   on the white page only the blue one shows, on the blue lineup only the white one, on a poster whichever it needs. It
-   fades in over .3 s while a smaller one grows from 30 % into it; then a soft glow leaves it outward. */
+.cur-o{position:absolute;left:0;top:0;will-change:transform}
 .cur-s{position:absolute;height:var(--h,106px);width:var(--h,106px);left:calc(var(--h,106px) * -.5);top:calc(var(--h,106px) * -.5);overflow:visible;opacity:0;transition:opacity .3s cubic-bezier(.165,.84,.44,1)}
 .cur.on .cur-s{opacity:1}
-.cur-s path{fill:none;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.cur-s path{fill:none;stroke-linejoin:round}
+.cur-s .k,.cur-s .w,.cur-s .s path{vector-effect:non-scaling-stroke}
 .cur-s .k{stroke:#1c7a9e;stroke-width:calc(2 * var(--hl,1px))}
 .cur-s .w{stroke:rgba(255,255,255,.9);stroke-width:calc(2 * var(--hl,1px))}
 .cur-s .s,.cur-s .g{opacity:0}
 .cur-s .s path{stroke:rgba(255,255,255,.9);stroke-width:var(--hl,1px)}
-.cur-s .g path{stroke:currentColor;stroke-width:5px;filter:blur(5px)}
+/* (the glow's line: 26 of the logo's 963 units — 2.9 px when the mark is 106 px tall — blurred by the svg's filter) */
+.cur-s .g path{stroke:currentColor;stroke-width:26px}
 .cur.on .cur-s .s{animation:cur-in .3s cubic-bezier(.25,.46,.45,.94) forwards}
 @keyframes cur-in{0%{opacity:0;transform:scale(.3)}99.99%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .cur.on .cur-s .g{animation:cur-glow .6s cubic-bezier(.215,.61,.355,1) .3s forwards}
-@keyframes cur-glow{0%{opacity:0;transform:scale(1)}30%{opacity:.5}100%{opacity:0;transform:scale(1.15)}}
-
-/* ring — the ring as it has been since 2026-11-14, after counter-digital.jp's: a circle an eighth of the window wide
-   (theirs is 11.25 rem of a root that is 1/90 of the window, up to 216 px), a hairline, centred on the pointer. It fades
-   in over .3 s while a smaller ring grows from 30 % into it; then a soft glow leaves it outward.
-   Theirs is one line in their orange, which shows on any picture. Ours is the page's blue, which a dark poster swallows:
-   so the line is two hairlines side by side, blue outside and white inside. (Both are borders: a border is drawn on whole
-   screen dots at any display scale, which a shadow is not.)
-   (The two extra rings are measured from the inside of the blue line: + 2 px is its outside.) */
-.cur-o i,.cur-o b,.cur-o i::before{box-sizing:border-box;border:1px solid #1c7a9e;border-radius:50%}
-.cur-o i{position:absolute;--d:clamp(128px,12.5vw,216px);left:calc(var(--d) * -.5);top:calc(var(--d) * -.5);width:var(--d);height:var(--d);opacity:0;transition:opacity .3s cubic-bezier(.165,.84,.44,1)}
-.cur.on .cur-o i{opacity:1}
-.cur-o b{position:absolute;inset:0;border-color:rgba(255,255,255,.9)}
-.cur-o i::before,.cur-o i::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
-.cur-o i::before{width:30%;height:30%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.9);opacity:0}
-.cur.on .cur-o i::before{animation:cur-ring .3s cubic-bezier(.25,.46,.45,.94) forwards}
-@keyframes cur-ring{0%{opacity:0;width:30%;height:30%}99.99%{opacity:1;width:calc(100% + 2px);height:calc(100% + 2px)}100%{opacity:0;width:calc(100% + 2px);height:calc(100% + 2px)}}
-.cur-o i::after{width:calc(100% + 2px);height:calc(100% + 2px);border-radius:50%;box-shadow:inset 0 0 0 0 currentColor}
-.cur.on .cur-o i::after{width:115%;height:115%;box-shadow:inset 0 0 15px 2px currentColor;opacity:0;transition:width .6s cubic-bezier(.215,.61,.355,1) .3s,height .6s cubic-bezier(.215,.61,.355,1) .3s,box-shadow .6s cubic-bezier(.215,.61,.355,1) .3s,opacity .6s cubic-bezier(.215,.61,.355,1) .3s}
+@keyframes cur-glow{0%{opacity:0;transform:scale(1)}30%{opacity:.34}100%{opacity:0;transform:scale(1.12)}}
 
 /* ---------- between two pages: the sheet sweeps across the window (PageSheet.tsx) ----------
    The phone menu's sheet once more: in from the left with the logo's lean, out on the right. */

@@ -161,7 +161,7 @@ export default function MonoRoot({
       </div>
       <MobileMenu lang={lang} path={path} cur={cur} open={menuOpen} onClose={closeMenu} />
       <PosterViewer lang={lang} list={pv.list} index={pv.i} open={pv.open} onClose={closeViewer} onStep={stepViewer} />
-      {/* the mark that comes up at the pointer over a poster that opens large — motion/pointer.js moves it */}
+      {/* the mark that comes up round the pointer over a poster that opens large — motion/pointer.js moves it */}
       <PointerMark />
     </MonoContext.Provider>
   );

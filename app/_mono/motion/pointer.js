@@ -13,6 +13,17 @@ export default function pointerMotion({ root, on, X }) {
   if (!el || !fine) return;
   const ring = el.querySelector('.cur-o');
   if (!ring) return;
+  // TRIAL (2026-12-21, the user is choosing how the frame comes): ?cur=soft | grow | plain in the address says which,
+  // and the choice holds for the visit. When the choice is made the others go (here and in extra.css).
+  //   soft   (when nothing is said) a smaller one grows into it, then a soft glow leaves it
+  //   grow   a smaller one grows into it; no glow
+  //   plain  it only fades in: nothing else moves
+  try {
+    const q = new URLSearchParams(window.location.search).get('cur');
+    if (q && /^(soft|grow|plain)$/.test(q)) window.sessionStorage.setItem('abo-cur', q);
+    const v = window.sessionStorage.getItem('abo-cur');
+    if (v === 'grow' || v === 'plain') el.setAttribute('data-in', v); else el.removeAttribute('data-in');
+  } catch (e) { /* no storage: as when nothing is said */ }
   // Hairlines as fine as the page's own (a border is one screen dot wide until the screen has two dots to a pixel), and
   // the frame on whole screen dots — its height an even number of them, its place a whole number — so that its level
   // lines are as crisp as its leaning ones on a screen scaled 125, 150 or 175 %.

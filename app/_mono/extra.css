@@ -463,6 +463,10 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 @keyframes cur-in{0%{opacity:0;transform:scale(.3)}99.99%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
 .cur.on .cur-s .g{animation:cur-glow .6s cubic-bezier(.215,.61,.355,1) .3s forwards}
 @keyframes cur-glow{0%{opacity:0;transform:scale(1)}30%{opacity:.34}100%{opacity:0;transform:scale(1.12)}}
+/* TRIAL (2026-12-21, the user is choosing how the frame comes; .cur[data-in] from motion/pointer.js): grow — no glow;
+   plain — no glow and no smaller one growing, the frame only fades in. When the choice is made the others go. */
+.cur[data-in] .cur-s .g{display:none}
+.cur[data-in=plain] .cur-s .s{display:none}
 
 /* ---------- between two pages: the sheet sweeps across the window (PageSheet.tsx) ----------
    The phone menu's sheet once more: in from the left with the logo's lean, out on the right. */

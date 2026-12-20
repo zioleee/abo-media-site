@@ -288,15 +288,17 @@ export const HOME = {
 export const FILM = "/ABO_introduce.mp4";
 export const FILM_STILL = "/mono/intro-still.jpg";
 
-/** the channels of YouTube Originals (live main page; names and links as the user gave them, 2026-11-11). English names: the live
- *  English page's where it had one; the others romanised or translated by us (to confirm). Links without share-tracking parameters.
+/** the channels of YouTube Originals (live main page; links as the user gave them, 2026-11-11). Korean names: each channel's
+ *  own name on YouTube, letter for letter (the user, 2026-12-20; read from the channel pages that day — change them here when
+ *  a channel is renamed). English names: the live English page's where it had one; the others romanised or translated by us
+ *  (to confirm). Links without share-tracking parameters.
  *  (이수경 경력직 and 지상렬 KCM의 대리만족 taken off the list at the user's request, 2026-12-11) */
 export const CHANNELS: { ko: string; en: string; src: string; href: string }[] = [
   { ko: "김지수", en: "Kim Ji-soo", src: "/mono/yt/kimjisoo.jpg", href: "https://www.youtube.com/@Kimjisweety" },
   { ko: "황정음", en: "Hwang Jung-eum", src: "/mono/yt/hwangjungeum.jpg", href: "https://www.youtube.com/@jung_eum" },
-  { ko: "한채아 - 채아뜰", en: "Han Chae-ah - Chaeatteul", src: "/mono/yt/hanchaea.jpg", href: "https://www.youtube.com/channel/UCUnNHwrx0aBC8Dvl5askLTg" },
-  { ko: "한그루 - 그루니까 말이야", en: "Han Gru - Because It's Gru", src: "/mono/yt/hangeuru.jpg", href: "https://www.youtube.com/@guru_han_s2" },
-  { ko: "헬로민영", en: "Hello Minyoung", src: "/mono/yt/minyoung.jpg", href: "https://www.youtube.com/@hello_minyoung" },
+  { ko: "채아뜰. 한채아", en: "Han Chae-ah - Chaeatteul", src: "/mono/yt/hanchaea.jpg", href: "https://www.youtube.com/channel/UCUnNHwrx0aBC8Dvl5askLTg" },
+  { ko: "그루니까말이야", en: "Han Gru - Because It's Gru", src: "/mono/yt/hangeuru.jpg", href: "https://www.youtube.com/@guru_han_s2" },
+  { ko: "안민영 Hello Minyoung", en: "Hello Minyoung", src: "/mono/yt/minyoung.jpg", href: "https://www.youtube.com/@hello_minyoung" },
 ];
 
 /** the works the main page shows, in this order (the rest stay on the Works page). A list chosen by hand (since 2026-07):

@@ -290,14 +290,19 @@ export const FILM_STILL = "/mono/intro-still.jpg";
 
 /** the channels of YouTube Originals (live main page; links as the user gave them, 2026-11-11). Korean names: each channel's
  *  own name on YouTube, letter for letter (the user, 2026-12-20; read from the channel pages that day — change them here when
- *  a channel is renamed). English names: the live English page's where it had one; the others romanised or translated by us
- *  (to confirm). Links without share-tracking parameters.
+ *  a channel is renamed). English names: the same names in English (the user, 2026-12-20), spelt as the channels themselves
+ *  spell them where they do — KIM JISOO and HAN GROO on their banners, "chaearea" on 채아뜰's; Hwang Jung-eum and Han
+ *  Chae-ah as they are commonly written; "Because It's Groo" translated by us; 안민영's simply "Hello Minyoung", as on her
+ *  banner (the user's choice). Links without share-tracking parameters.
+ *  Posters: 1000 × ~1415 JPEGs (about q84). 김지수's is her channel banner's middle (KIM JISOO) over a photo of her in a
+ *  browser window on the banner's yellow grid, made by us from the banner and the photo the site had (the user chose it,
+ *  2026-12-20; it took the place of that photo, kimjisoo.jpg).
  *  (이수경 경력직 and 지상렬 KCM의 대리만족 taken off the list at the user's request, 2026-12-11) */
 export const CHANNELS: { ko: string; en: string; src: string; href: string }[] = [
-  { ko: "김지수", en: "Kim Ji-soo", src: "/mono/yt/kimjisoo.jpg", href: "https://www.youtube.com/@Kimjisweety" },
+  { ko: "김지수", en: "Kim Jisoo", src: "/mono/yt/kimjisoo-poster.jpg", href: "https://www.youtube.com/@Kimjisweety" },
   { ko: "황정음", en: "Hwang Jung-eum", src: "/mono/yt/hwangjungeum.jpg", href: "https://www.youtube.com/@jung_eum" },
-  { ko: "채아뜰. 한채아", en: "Han Chae-ah - Chaeatteul", src: "/mono/yt/hanchaea.jpg", href: "https://www.youtube.com/channel/UCUnNHwrx0aBC8Dvl5askLTg" },
-  { ko: "그루니까말이야", en: "Han Gru - Because It's Gru", src: "/mono/yt/hangeuru.jpg", href: "https://www.youtube.com/@guru_han_s2" },
+  { ko: "채아뜰. 한채아", en: "Chaearea. Han Chae-ah", src: "/mono/yt/hanchaea.jpg", href: "https://www.youtube.com/channel/UCUnNHwrx0aBC8Dvl5askLTg" },
+  { ko: "그루니까말이야", en: "Because It's Groo", src: "/mono/yt/hangeuru.jpg", href: "https://www.youtube.com/@guru_han_s2" },
   { ko: "안민영 Hello Minyoung", en: "Hello Minyoung", src: "/mono/yt/minyoung.jpg", href: "https://www.youtube.com/@hello_minyoung" },
 ];
 

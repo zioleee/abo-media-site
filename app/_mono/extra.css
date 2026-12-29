@@ -559,8 +559,10 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .m1.mono-home .b-abl .m1-tag{font-size:calc(8.4 * var(--u))}
 .m1.mono-home .b-say{margin-top:calc(.8 * var(--g))!important;line-height:1.34}
 .m1.mono-home .b-abp{margin-top:calc(.9 * var(--g))!important;line-height:1.6}
-/* (the news line: the label, the day and what it can do on one line, each 44 px to the finger; the headline under it) */
-.m1.mono-home .b-news,.m1.mono-home.fit .b-pin .b-news{margin:0 var(--px);padding:4px 0 calc(.8 * var(--g));gap:0 12px;max-height:150px;overflow:clip;overflow-clip-margin:2px}
+/* (the news line: the label, the day and what it can do on one line, each 44 px to the finger; the headline under it. It
+   has no countdown here: the line over it is its own border, whole) */
+.m1.mono-home .b-news,.m1.mono-home.fit .b-pin .b-news{margin:0 var(--px);padding:4px 0 calc(.8 * var(--g));gap:0 12px;max-height:240px;overflow:clip;border-top-color:var(--b)}
+.m1.mono-home .b-news .pl{display:none}
 .m1.mono-home .b-news .lb,.m1.mono-home .b-news .dt{line-height:40px}
 .m1.mono-home .b-news .dt{opacity:1}
 .m1.mono-home .b-news button{position:relative;padding:0;line-height:40px;opacity:1}

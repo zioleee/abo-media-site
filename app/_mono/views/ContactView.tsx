@@ -3,7 +3,7 @@
 import MonoRoot from "../MonoRoot";
 import Hero from "../Hero";
 import Footer from "../Footer";
-import { ArrowUR, Tag, vars } from "../parts";
+import { ArrowUR, Tag, vars, wholeWords } from "../parts";
 import { CONTACT, HERO, TAGW, hrefOf, type Lang } from "../content";
 import { MAP_HTML } from "../map";
 
@@ -19,7 +19,7 @@ export default function ContactView({ lang }: { lang: Lang }) {
           <div className="m1-crows">
             <div className="m1-g12 m1-crow">
               <p className="k" data-m="fade">{c.addrLabel}</p>
-              <p className="v m1-addr" data-m="rise" style={vars({ "--d": ".08s" })}><b>{c.addr[0]}</b>{c.addr[1]}</p>
+              <p className="v m1-addr" data-m="rise" style={vars({ "--d": ".08s" })}><b>{c.addr[0]}</b>{wholeWords(c.addr[1])}</p>
             </div>
             <div className="m1-g12 m1-crow">
               <p className="k" data-m="fade">{c.telLabel}</p>
@@ -37,7 +37,7 @@ export default function ContactView({ lang }: { lang: Lang }) {
             <div className="m1-g12" style={{ alignItems: "end" }}>
               <p style={{ gridColumn: "1 / 5" }} data-m="line"><Tag text={c.mapLabel} cls="mid" /></p>
               <div className="m1-dir" data-m="rise" style={vars({ "--d": ".12s" })}>
-                <p className="m1-way"><span className="k">{c.directions}</span><span className="t"><b>{c.station}</b><i aria-hidden="true" />{c.walk}</span></p>
+                <p className="m1-way"><span className="k">{c.directions}</span><span className="t"><b>{c.station}</b><i aria-hidden="true" /><span className="wk">{c.walk}</span></span></p>
                 <p className="m1-apps">
                   <span className="k">{c.viewMap}</span>
                   {c.apps.map(([name, url]) => (

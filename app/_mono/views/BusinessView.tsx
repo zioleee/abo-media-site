@@ -4,7 +4,7 @@ import Link from "next/link";
 import MonoRoot from "../MonoRoot";
 import Hero from "../Hero";
 import Footer from "../Footer";
-import { ArrowUR, Tag, vars } from "../parts";
+import { ArrowUR, Tag, phoneLines, vars } from "../parts";
 import { BUSINESS, HERO, TAGW, hrefOf, type Lang } from "../content";
 
 export default function BusinessView({ lang }: { lang: Lang }) {
@@ -18,7 +18,7 @@ export default function BusinessView({ lang }: { lang: Lang }) {
           <div className="m1-g12">
             <p style={{ gridColumn: "1 / 6" }} data-m="line"><Tag text={b.label} cls="mid" /></p>
             <p className="m1-ititle m1-hl" style={vars({ gridColumn: "6 / 13", "--d": ".12s" })} data-m="rise">
-              {b.lead[0]}<span className="kw">{b.lead[1]}</span>{b.lead[2]}
+              {phoneLines(b.lead[0])}<span className="kw">{b.lead[1]}</span>{phoneLines(b.lead[2])}
             </p>
           </div>
           <div className="m1-areas">

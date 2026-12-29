@@ -4,6 +4,9 @@
 // 않기" hides the line for the day, "닫기" until the window is closed — both until a newer article comes in; by itself it
 // leaves after its fifteen seconds — counted on its own hairline, which waits while the pointer rests on the line or the
 // keyboard is in it, and starts over with each article.
+// On a phone it stays until it is closed, and then folds away (class "gone": nothing to show, no place kept). There it
+// stands in the page's flow: leaving by itself it left a hairline over an empty strip, and closing that strip by itself
+// would have moved the page under the reader's finger (2026-12-29).
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowR, ArrowUR } from "../parts";
@@ -32,6 +35,7 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
   const [list, setList] = useState(news);
   const [i, setI] = useState(0);
   const [on, setOn] = useState(false);
+  const [gone, setGone] = useState(false);
   const line = useRef<HTMLSpanElement>(null);
   const anim = useRef<Animation | null>(null);
   const holds = useRef({ hover: false, focus: false, popup: false });
@@ -41,7 +45,8 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
   // (the page may have been made some hours ago: what has run out since is left out here)
   useEffect(() => {
     const due = news.filter(isCurrent);
-    if (lang !== "ko" || !due.length || hidden(due[0].id)) return;
+    if (lang !== "ko" || !due.length || hidden(due[0].id)) { setGone(true); return; }
+    setGone(false);
     setList(due);
     setOn(true);
   }, [lang, news]);
@@ -52,12 +57,14 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
       else if (newest && storage === "session") sessionStorage.setItem(sessionKey(newest), "1");
     } catch {}
     setOn(false);
+    setGone(true);
   }, [newest]);
 
   // the countdown starts once the line has come in with the first screen, and over again with the next article
   useEffect(() => {
     const pl = line.current;
     if (!on || !pl || typeof pl.animate !== "function") return;
+    if (window.matchMedia && window.matchMedia("(max-width: 760px)").matches) return;
     const still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const t = window.setTimeout(() => {
       const a = pl.animate([{ transform: "scaleX(1)" }, { transform: "scaleX(0)" }], { duration: NOTICE.seconds * 1000, easing: "linear", fill: "forwards" });
@@ -91,7 +98,7 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
 
   const n = list[i];
   if (lang !== "ko" || !n) {
-    return <div className="b-news off"><i className="pl" aria-hidden="true" style={{ transform: "scaleX(0)" }} /></div>;
+    return <div className="b-news off gone"><i className="pl" aria-hidden="true" style={{ transform: "scaleX(0)" }} /></div>;
   }
   const words = n.title.trim().split(/\s+/);
   const d = dateParts(n.publishedDate);
@@ -104,7 +111,7 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
   );
   return (
     <div
-      className={"b-news" + (on ? "" : " off")}
+      className={"b-news" + (on ? "" : " off") + (gone ? " gone" : "")}
       inert={!on || undefined}
       onPointerEnter={(e) => { if (e.pointerType === "mouse") hold("hover", true); }}
       onPointerLeave={() => hold("hover", false)}

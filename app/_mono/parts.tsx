@@ -1,8 +1,9 @@
 // Small pieces every page uses, as on the boards: the serif label between two leaning strokes, the arrows,
 // a poster in the 1 : 1.414 frame, the logo's forms, a title set vertically.
 import { Fragment, type CSSProperties, type HTMLAttributes, type ReactNode } from "react";
+import Link from "next/link";
 import { FORMS, MARK } from "./marks";
-import type { Columns, Lang } from "./content";
+import { hrefOf, type Columns, type Lang } from "./content";
 import { hygraphSrcSet, optimizeHygraphImage } from "./data";
 import CmsImg from "./CmsImg";
 
@@ -19,6 +20,23 @@ export function Tag({ text, cls = "", ...rest }: { text: string; cls?: string } 
       <span>{inner}</span>
       <i aria-hidden="true" />
     </span>
+  );
+}
+
+/** a text with "|" where its lines end on a phone; in a wider window it runs on as one */
+export const phoneLines = (s: string) => s.split("|").map((x, i) => <Fragment key={i}>{i > 0 && <br className="pbr" />}{x}</Fragment>);
+
+/** a text whose words are kept whole on a phone: "551-17", "Gangseo-gu" are not broken at their hyphen (extra.css, .wk) */
+export const wholeWords = (s: string) => s.split(" ").map((w, i) => <Fragment key={i}>{i > 0 && " "}{/\w-\w/.test(w) ? <span className="wk">{w}</span> : w}</Fragment>);
+
+/** KOR / ENG: the language one reads in bold, the other a link to the same page in it */
+export function LangSwitch({ lang, path, tab, onGo }: { lang: Lang; path: string; tab?: number; onGo?: () => void }) {
+  return (
+    <>
+      {lang === "ko" ? <b>KOR</b> : <Link href={hrefOf("ko", path)} hrefLang="ko" lang="ko" tabIndex={tab} onClick={onGo}>KOR</Link>}
+      {" / "}
+      {lang === "en" ? <b>ENG</b> : <Link href={hrefOf("en", path)} hrefLang="en" lang="en" tabIndex={tab} onClick={onGo}>ENG</Link>}
+    </>
   );
 }
 

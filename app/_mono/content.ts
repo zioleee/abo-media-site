@@ -96,7 +96,7 @@ export const STATS = [
 export const BUSINESS = {
   ko: {
     label: "Business Areas",
-    lead: ["방송 프로그램 제작부터 디지털 콘텐츠, 브랜디드 콘텐츠, 커머스까지 ", "4가지 핵심 영역", "으로 콘텐츠 가치를 확장합니다."],
+    lead: ["방송 프로그램 제작부터 디지털 콘텐츠, |브랜디드 콘텐츠, 커머스까지 |", "4가지 핵심 영역", "으로 |콘텐츠 가치를 확장합니다."],
     items: [
       {
         id: "01", tag: "Broadcast Production", title: "방송 프로그램 제작", subtitle: "지상파 · 케이블 · 종편",

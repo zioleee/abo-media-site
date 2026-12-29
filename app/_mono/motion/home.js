@@ -115,8 +115,18 @@ export default function homeMotion({ root, $, $$, on, clamp, mix, pageY, measure
     yCur = i; ypcs[i].classList.remove('was'); ypcs[i].classList.add('on'); yrs[i].classList.add('on');
     if (yct) yct.textContent = (i < 9 ? '0' : '') + (i + 1);
   };
-  yrs.forEach((el, i) => { on(el, 'mouseenter', () => { yHover = i; ySet(i); }); });
-  on(yl, 'mouseleave', () => { yHover = -1; });
+  // On a phone nothing rests on a row, and the five of them pass the middle of the screen in one stroke of the finger:
+  // there the channels take turns by themselves while they are in sight, every YTURN seconds; a touch on a row chooses it
+  // (and holds it a little longer), and the poster opens the channel it shows, as its name does.
+  const YTURN = 3.2;
+  let yNext = 0, yNow = 0;
+  if (desk) {
+    yrs.forEach((el, i) => { on(el, 'mouseenter', () => { yHover = i; ySet(i); }); });
+    on(yl, 'mouseleave', () => { yHover = -1; });
+  } else {
+    yrs.forEach((el, i) => { on(el, 'touchstart', () => { ySet(i); yNext = yNow + YTURN * 2; }, { passive: true }); });
+    on(yp, 'click', () => { const a = $('a.rw', yrs[yCur]); if (a) a.click(); });
+  }
 
   // ---------- 2026 Lineup: one row of posters that moves on by itself, slowly — leftwards, the next poster coming in from
   // the right. One poster at a time is chosen (in its own colours, standing up a little): the one passing the middle of the
@@ -266,13 +276,15 @@ export default function homeMotion({ root, $, $$, on, clamp, mix, pageY, measure
     // the channel list
     const lr = yl.getBoundingClientRect();
     if (lr.bottom > -40 && lr.top < c.H + 40) {
-      if (yHover < 0) {
-        const line = c.H * (desk ? 0.5 : 0.45); let best = 0, bd = 1e9;
+      if (desk && yHover < 0) {
+        const line = c.H * 0.5; let best = 0, bd = 1e9;
         for (let i = 0; i < yrs.length; i++) { const r = yrs[i].getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - line); if (d < bd) { bd = d; best = i; } }
         ySet(best);
       }
       const mid = lr.top + lr.height / 2, lit = mid > c.H * 0.1 && mid < c.H * 0.9;
-      if (lit !== yLit) { yLit = lit; yp.classList.toggle('lit', lit); }
+      if (lit !== yLit) { yLit = lit; yp.classList.toggle('lit', lit); yNext = c.t + YTURN; }
+      yNow = c.t;
+      if (!desk && lit && c.t >= yNext) { yNext = c.t + YTURN; ySet((yCur + 1) % yrs.length); }
     }
     // the lineup, while it is in sight
     const lr2 = drift ? lu.getBoundingClientRect() : null;

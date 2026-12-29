@@ -2,6 +2,7 @@
 // hairline.
 import Link from "next/link";
 import { FOOTER, LOGO, TABS, UI, hrefOf, type Lang, type TabKey } from "./content";
+import { LangSwitch, wholeWords } from "./parts";
 
 export default function Footer({ lang, path, cur }: { lang: Lang; path: string; cur?: TabKey }) {
   const f = FOOTER[lang];
@@ -23,17 +24,13 @@ export default function Footer({ lang, path, cur }: { lang: Lang; path: string; 
         </nav>
         <div className="m1-finfo" style={{ gridColumn: "9 / 13" }}>
           <p style={{ fontWeight: 800 }}>{f.name}</p>
-          <p style={{ marginTop: 6 }}>{f.addr}</p>
+          <p style={{ marginTop: 6 }}>{wholeWords(f.addr)}</p>
           <p><span className="nb">{FOOTER.tel}</span><span className="sp"> · </span><span className="nb">{mailK} <a href={`mailto:${mailV}`}>{mailV}</a></span></p>
         </div>
       </div>
       <div className="m1-fbot">
         <p>© {new Date().getFullYear()} ABO MEDIA. All rights reserved.</p>
-        <p style={{ letterSpacing: ".06em" }}>
-          {lang === "ko" ? <b style={{ fontWeight: 800 }}>KOR</b> : <Link href={hrefOf("ko", path)} hrefLang="ko" lang="ko">KOR</Link>}
-          {" / "}
-          {lang === "en" ? <b style={{ fontWeight: 800 }}>ENG</b> : <Link href={hrefOf("en", path)} hrefLang="en" lang="en">ENG</Link>}
-        </p>
+        <p className="m1-flang"><LangSwitch lang={lang} path={path} /></p>
       </div>
     </footer>
   );

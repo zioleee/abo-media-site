@@ -22,8 +22,8 @@ export function hrefOf(lang: Lang, path: string) {
 export const LOGO = "/mono/logo-h.png"; // mark + wordmark, 479 x 72 (the mark ends at 185, the wordmark runs 210..479)
 
 export const UI = {
-  ko: { home: "ABO MEDIA 홈", nav: "주 메뉴", footNav: "푸터 메뉴", menu: "메뉴", menuOpen: "메뉴 열기", menuClose: "메뉴 닫기", now: "KOR", other: "ENG" },
-  en: { home: "ABO MEDIA Home", nav: "Main menu", footNav: "Footer menu", menu: "Menu", menuOpen: "Open menu", menuClose: "Close menu", now: "ENG", other: "KOR" },
+  ko: { home: "ABO MEDIA 홈", nav: "주 메뉴", footNav: "푸터 메뉴", menu: "메뉴", menuOpen: "메뉴 열기", menuClose: "메뉴 닫기" },
+  en: { home: "ABO MEDIA Home", nav: "Main menu", footNav: "Footer menu", menu: "Menu", menuOpen: "Open menu", menuClose: "Close menu" },
 };
 
 export const FOOTER = {
@@ -96,7 +96,7 @@ export const STATS = [
 export const BUSINESS = {
   ko: {
     label: "Business Areas",
-    lead: ["방송 프로그램 제작부터 디지털 콘텐츠, 브랜디드 콘텐츠, 커머스까지 ", "4가지 핵심 영역", "으로 콘텐츠 가치를 확장합니다."],
+    lead: ["방송 프로그램 제작부터 디지털 콘텐츠, |브랜디드 콘텐츠, 커머스까지 |", "4가지 핵심 영역", "으로 |콘텐츠 가치를 확장합니다."],
     items: [
       {
         id: "01", tag: "Broadcast Production", title: "방송 프로그램 제작", subtitle: "지상파 · 케이블 · 종편",

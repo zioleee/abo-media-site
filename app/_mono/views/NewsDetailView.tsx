@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import MonoRoot from "../MonoRoot";
 import Header from "../Header";
 import Footer from "../Footer";
-import { ArrowUR, Tag } from "../parts";
+import { ArrowUR, Tag, wholeWords } from "../parts";
 import CmsImg from "../CmsImg";
 import { NEWS, hrefOf, type Lang } from "../content";
 import { dateParts, getNewsDetail, optimizeHygraphImage, paragraphsOf } from "../data";
@@ -30,7 +30,7 @@ export default async function NewsDetailView({ lang, slug }: { lang: Lang; slug:
               {d && <time dateTime={`${d.y}-${d.m}-${d.d}`}>{d.y}.{d.m}.{d.d}</time>}
               {category && <span className="cat">{category}</span>}
             </p>
-            <h1 className="m1-atitle" data-m="rise">{news.title}</h1>
+            <h1 className="m1-atitle" data-m="rise">{wholeWords(news.title)}</h1>
           </div>
         </section>
         <article className="m1-abody m1-pad">

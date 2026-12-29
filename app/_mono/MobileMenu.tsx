@@ -1,11 +1,11 @@
 "use client";
 // The phone menu: a blue sheet with the sheared white grid sweeps in with the logo's lean; the tabs in the serif (no
-// numbers beside them — user, 2026-11-13), the one you are on held between the two strokes; the language switch and
-// the company's line at its foot.
+// numbers beside them — user, 2026-11-13), the one you are on held between the two strokes; the company's line at its
+// foot. Its bar is the header's own, piece for piece (the logo, the language switch, the round button).
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { FOOTER, LOGO, TABS, UI, hrefOf, type Lang, type TabKey } from "./content";
-import { Cross, vars } from "./parts";
+import { Cross, LangSwitch, vars } from "./parts";
 
 export default function MobileMenu({ lang, path, cur, open, onClose }: { lang: Lang; path: string; cur?: TabKey; open: boolean; onClose: () => void }) {
   const t = UI[lang];
@@ -30,7 +30,7 @@ export default function MobileMenu({ lang, path, cur, open, onClose }: { lang: L
     };
   }, [open, onClose]);
 
-  const ko = hrefOf("ko", path), en = hrefOf("en", path);
+  const mail = FOOTER.mail.slice(FOOTER.mail.indexOf(" ") + 1);
   return (
     <div className={"mm" + (open ? " on" : "")} id="mono-menu" role="dialog" aria-modal="true" aria-label={t.menu} lang={lang} inert={!open || undefined}>
       <div className="mm-sheet" aria-hidden="true"><i /></div>
@@ -40,7 +40,7 @@ export default function MobileMenu({ lang, path, cur, open, onClose }: { lang: L
             <img src={LOGO} alt="ABO MEDIA" />
           </Link>
           <div className="mm-btn">
-            <span>{t.now}</span>
+            <span className="m1-lsw"><LangSwitch lang={lang} path={path} onGo={onClose} /></span>
             <button ref={closeBtn} type="button" aria-label={t.menuClose} onClick={onClose}><Cross /></button>
           </div>
         </div>
@@ -52,12 +52,7 @@ export default function MobileMenu({ lang, path, cur, open, onClose }: { lang: L
           ))}
         </nav>
         <div className="mm-foot" style={vars({ "--k": TABS.length + 1 })}>
-          <p className="mm-lang">
-            {lang === "ko" ? <b>KOR</b> : <Link href={ko} hrefLang="ko" lang="ko" onClick={onClose}>KOR</Link>}
-            {" / "}
-            {lang === "en" ? <b>ENG</b> : <Link href={en} hrefLang="en" lang="en" onClick={onClose}>ENG</Link>}
-          </p>
-          <p className="mm-info">{FOOTER.tel}<br />{FOOTER.mail}</p>
+          <p className="mm-info">{FOOTER.tel}<br />Email. <a href={`mailto:${mail}`}>{mail}</a></p>
         </div>
       </div>
     </div>

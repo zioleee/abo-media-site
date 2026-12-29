@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import MonoRoot from "../MonoRoot";
 import Hero from "../Hero";
 import Footer from "../Footer";
-import { ArrowUR, Tag, vars } from "../parts";
+import { ArrowUR, Tag, vars, wholeWords } from "../parts";
 import { HERO, NEWS, TAGW, hrefOf, type Lang } from "../content";
 import { dateParts, getNewsItems, sourceOf } from "../data";
 
@@ -36,11 +36,12 @@ export default async function NewsView({ lang }: { lang: Lang }) {
                 <p className="m1-nempty">{t.empty}<br />{t.emptySub}</p>
               )}
               {rows.map(({ n, external, href, d }, i) => {
-                // the list is one year at a time: where it changes year, the year stands once
-                const newYear = d && i > 0 && rows[i - 1].d?.y !== d.y;
+                // the list is one year at a time: where it changes year, the year stands once (the first year's own line
+                // shows on a phone only: in a wider window the column beside the list names the years)
+                const newYear = d && (i === 0 || rows[i - 1].d?.y !== d.y);
                 return (
                   <Fragment key={n.id}>
-                    {newYear && <p className="m1-nyr" data-m="line">{d!.y}</p>}
+                    {newYear && <p className={"m1-nyr" + (i === 0 ? " fst" : "")} data-m="line">{d!.y}</p>}
                     <article className="m1-nrow">
                       <p className="dt">
                         {d ? <time dateTime={`${d.y}-${d.m}-${d.d}`} aria-label={`${d.y}.${d.m}.${d.d}`} data-m="line">{d.m}.{d.d}</time> : null}
@@ -48,9 +49,9 @@ export default async function NewsView({ lang }: { lang: Lang }) {
                       <div className="hl">
                         <h2 data-m="rise" style={vars({ "--d": ".1s" })}>
                           {external ? (
-                            <a href={href} target="_blank" rel="noopener noreferrer">{n.title}</a>
+                            <a href={href} target="_blank" rel="noopener noreferrer">{wholeWords(n.title)}</a>
                           ) : (
-                            <Link href={href}>{n.title}</Link>
+                            <Link href={href}>{wholeWords(n.title)}</Link>
                           )}
                         </h2>
                         <p className="src" data-m="fade" style={vars({ "--d": ".35s" })}>{sourceOf(n, t.site)}</p>

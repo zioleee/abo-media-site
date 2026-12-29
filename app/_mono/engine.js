@@ -24,7 +24,10 @@ function run(root, extras) {
   const pageY = (el) => { const r = el.getBoundingClientRect(); return { top: r.top + sy0, bottom: r.bottom + sy0, h: r.height, w: r.width, left: r.left }; };
   const measure = (o) => { const r = o.el.getBoundingClientRect(), sy = window.pageYOffset; o.top = r.top + sy; o.bottom = r.bottom + sy; o.ok = r.width > 0 || r.height > 0; return o; };
   const known = new Set();
-  const mark = (el) => { known.add(el); return measure({ el: el, at: Number(el.getAttribute('data-at') || 0.92) }); };
+  // (how far up the window a piece has to be to come in: on a phone as soon as it is in sight — a finger scrolls faster
+  // than a wheel, and the first screens there show the beginning of what follows them)
+  const AT = W <= 760 ? 0.99 : 0.92;
+  const mark = (el) => { known.add(el); return measure({ el: el, at: Number(el.getAttribute('data-at') || AT) }); };
   const marks = $$('[data-m]').map(mark);
   let pending = marks.slice();
   // after the layout changes (a group opens or closes, pictures arrive) the pieces still waiting are measured again

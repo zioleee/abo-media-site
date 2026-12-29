@@ -46,7 +46,7 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 /* a press on a touch screen: no grey box flashed over the link by the browser — the page answers itself (buttons and rows
    show their hover; the phone menu's lines, which have none, dim while they are held) */
 .mono a,.mono button,.mm a,.mm button{-webkit-tap-highlight-color:transparent}
-.mm-it:active .tx,.mm-lang a:active,.mm-logo:active{opacity:.55}
+.mm-it:active .tx,.mm a:active:not(.mm-it),.mm-logo:active{opacity:.55}
 /* text picked out with the mouse on a blue part of the page: white, the reverse of the rest (globals.css) */
 .mono .m1-nums ::selection,.mono .b-lu ::selection,.mm ::selection{background-color:#fff;color:#1c7a9e}
 /* the footer's phone and mail keep to one line each; where the column is too narrow for both (a tablet, a narrow phone)
@@ -314,9 +314,9 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .mm-it .tx > i:first-child{margin-left:.2em}
 .mm-it[aria-current] .tx > i{display:block}
 .mm-foot{flex:none;margin-top:auto;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding:9vw var(--px) 30px;font-size:13px;line-height:1.8}
-.mm-lang{font-size:14px;letter-spacing:.08em}
-.mm-lang b{font-weight:800}
-.mm-info{text-align:right;opacity:.86}
+.mm-info{opacity:.86}
+.mm-info a{position:relative}
+.mm-info a::after{content:"";position:absolute;inset:-12px -8px}
 .mm-bar,.mm-it,.mm-foot{opacity:0;transform:translateY(14px);transition:opacity .3s var(--qt),transform .3s var(--qt)}
 .mm.on .mm-bar,.mm.on .mm-it,.mm.on .mm-foot{opacity:1;transform:none;transition:opacity .7s var(--qt) calc(.22s + var(--k,0) * .05s),transform 1.1s var(--ex) calc(.22s + var(--k,0) * .05s)}
 /* (the same menu serves a tablet and a narrow laptop window: its bar matches the page's header there, the tabs keep the
@@ -471,38 +471,209 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .pgs.now > i > b{background-size:34px 34px}
 @media (max-width: 760px){.pgs > i > b,.pgs.now > i > b{background-size:5.4vw 5.4vw}}
 
-/* ---------- added 2026-11-14: the phone, read as a phone (user: "스마트폰에서는 가로로 보이게 해야 가독성이 좋지") ----------
-   On a phone nothing is set vertically any more: the tabs' first-screen titles, the main page's closing title and the
-   lines on About's three cards run across, like everything else one reads on a phone. The first-screen title stands
-   above the tab's big name, under the slab. The lineup's row goes with the finger (motion/home.js). */
+/* ================= the phone =================
+   2026-11-14 (user: "스마트폰에서는 가로로 보이게 해야 가독성이 좋지"): on a phone nothing is set vertically any more, and what
+   stood one under the other stands side by side, made small. 2026-12-29 (user: the phone's layout, alignment and
+   composition felt off, on any phone): the whole of it laid out once more, to one set of measures —
+   - every edge stands on the 20 px margin or on the middle of the 14 px between two columns; buttons run from margin to margin;
+   - sizes are shares of the width (--u), so a page keeps its proportions from phone to phone; what depends on the
+     window's height (the main page's first screen) shares out the room that is there, and never goes under a least gap;
+   - a first screen is as tall as what it says, so that the page's contents begin in sight. */
+/* (for wider windows: these are the phone's alone) */
+.mono br.pbr,.mono .m1-nyr.fst{display:none}
+.mono .m1-flang{letter-spacing:.06em}
+.mono .m1-flang b{font-weight:800}
+/* the language switch beside the menu button (header, menu) */
+.m1-lsw{position:relative;font-size:13px;font-weight:400;letter-spacing:.06em;white-space:nowrap}
+.m1-lsw b{font-weight:800}
+.m1-lsw a{position:relative;color:inherit;text-decoration:none}
+.m1-lsw a::after{content:"";position:absolute;inset:-16px -8px -16px -10px}
+
 .m1.mono-home.drift .b-tkw{touch-action:pan-y}
 @container (max-width: 760px){
-.mono .m1-vt,.mono-home .h-vt,.mono[lang=en] .m1-vt,.mono-home[lang=en] .h-vt{writing-mode:horizontal-tb;font-size:calc(8.2 * var(--u));line-height:1.34;letter-spacing:-.045em;white-space:nowrap}
-.mono[lang=en] .m1-vt,.mono-home[lang=en] .h-vt{font-size:calc(6.6 * var(--u));letter-spacing:-.02em}
-.mono .m1-vtw{top:auto;bottom:calc(45.5 * var(--u))}
-.mono-home .h-vtw{top:auto;bottom:calc(38 * var(--u))}
+.mono br.pbr{display:inline}
+.mono .wk{white-space:nowrap}
+/* ---------- lines of text: no word left alone on a last line ----------
+   (a paragraph keeps its full width and only mends its end — a browser that knows only "balance" uses that; a headline of
+   two or three lines has them equally long) */
+.m1.mono p,.m1.mono h3{text-wrap:balance;text-wrap:pretty}
+.m1.mono h1,.m1.mono h2,.m1.mono .ti,.m1.mono .pg,.m1.mono .m1-addr,.m1.mono .h-ctx p,.m1.mono .b-news a > span,.m1.mono .m1-finfo p{text-wrap:balance}
+.m1.mono .m1-ititle{text-wrap:wrap;text-wrap:pretty}
+
+/* ---------- a tab's first screen ----------
+   The header on its own white strip; under it the slab, from the strip's lower edge out through the right one; at the
+   foot the title across two lines and the tab's name. It is 84 hundredths of the width under the header (it was the
+   whole window), so the page's own contents begin in the same view. (--hu: on a small tablet, which gets this layout
+   too, the first screen stops growing) */
+.m1.mono .m1-hero,.m1.mono.fit .m1-hero{--hu:min(var(--u),6px);--hh:calc(68px + 84 * var(--hu))}
+.m1.mono .m1-hero .m1-slabw{left:auto;right:calc(6 * var(--hu));top:68px;height:calc(100% - 68px);width:calc(30 * var(--hu))}
+.m1.mono .m1-hero .m1-tag.big{bottom:calc(8 * var(--hu));font-size:min(calc(26 * var(--hu)),calc((calc(100 * var(--u)) - 2 * var(--px)) / (var(--tgw,2.786) + .26)))}
+.m1.mono .m1-hero .m1-vtw{top:auto;right:auto;left:var(--px);bottom:calc(36 * var(--hu))}
+.mono .m1-vt,.mono-home .h-vt,.mono[lang=en] .m1-vt,.mono-home[lang=en] .h-vt{writing-mode:horizontal-tb;font-size:calc(7.2 * min(var(--u),6px));line-height:1.34;letter-spacing:-.045em;white-space:nowrap}
+.mono[lang=en] .m1-vt,.mono-home[lang=en] .h-vt{font-size:calc(6.4 * min(var(--u),6px));letter-spacing:-.02em}
+/* (what stands in two columns beside the first in a wide window is one line here) */
+.mono-works[lang=ko] .m1-vt br:nth-of-type(2),.mono-news[lang=ko] .m1-vt br:nth-of-type(2){display:none}
 .m1.mono.live .m1-vt .ch,.m1.mono-home.live .h-vt .ch{transform:translateY(.5em)}
 .m1.mono.ready .m1-vt .ch,.m1.mono-home.live .h-vt.mv .ch{transform:none}
-/* About's three cards stand side by side on a phone too, made small (user, 2026-11-14: one under the other makes a
-   phone page long and heavy — "요소를 작게 줄여서 가로로"); the same thought for the lists under them: the history's
-   works in two columns, a business area's number beside its name. */
-.mono-about .m1-panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:calc(8 * var(--u))}
-.mono-about .m1-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding:calc(3 * var(--u)) calc(2.6 * var(--u)) calc(3.2 * var(--u))}
-.mono-about .m1-panel .k b{font-size:calc(4.2 * var(--u))}
+/* what follows it begins closer */
+.m1.mono .m1-idn{padding-top:calc(14 * var(--u));padding-bottom:calc(13 * var(--u))}
+.m1.mono .m1-hist{padding-top:calc(15 * var(--u));padding-bottom:calc(14 * var(--u))}
+.m1.mono .m1-ititle{margin-top:calc(5 * var(--u))!important;font-size:calc(6 * var(--u))}
+.m1.mono .m1-note{padding-top:calc(13 * var(--u));padding-bottom:calc(14 * var(--u))}
+.m1.mono .m1-note .m1-ititle{margin-top:0!important}
+
+/* the logo: as tall to the finger as the menu button beside it */
+.mono .m1-logo,.mono .m1-foot a[aria-label]{position:relative}
+.mono .m1-logo::after,.mono .m1-foot a[aria-label]::after{content:"";position:absolute;inset:-12px -6px}
+
+/* ---------- buttons: one height, from margin to margin, the words on the left and the arrow on the right ---------- */
+.m1.mono .b-lb{display:block}
+.m1.mono .b-more,.m1.mono .m1-pcta,.m1.mono .m1-aback,.m1.mono .m1-btns{display:flex;width:100%}
+.m1.mono .b-more a.m1-btn,.m1.mono .m1-pcta a.m1-btn,.m1.mono .m1-aback a.m1-btn,.m1.mono .m1-btns a.m1-btn,.m1.mono .h-btns a.m1-btn{flex:1 1 0;min-width:0;justify-content:space-between;gap:8px;height:54px;padding:0 clamp(12px,calc(4 * var(--u)),18px);font-size:clamp(13.5px,calc(3.9 * var(--u)),16px)}
+.m1.mono .m1-btn svg{flex:none}
+
+/* ---------- the footer: links a finger can hit, the address broken where it has its parts ---------- */
+.m1.mono .m1-foot{padding-top:calc(13 * var(--u));padding-bottom:26px}
+.m1.mono .m1-foot .m1-g12{row-gap:0!important}
+.m1.mono .m1-foot .m1-g12 > * + *{margin-top:18px}
+.m1.mono .m1-fnav{justify-content:space-between;gap:0 8px;margin-left:-6px;margin-right:-6px;font-size:clamp(14px,calc(3.95 * var(--u)),16px)}
+.m1.mono .m1-fnav a{padding:12px 6px}
+.mono .m1-fnav a:not([aria-current])::after{bottom:6px;left:6px;right:6px}
+.m1.mono .m1-finfo{font-size:13.5px}
+.m1.mono .m1-finfo a::before,.m1.mono .m1-flang a::before{content:"";position:absolute;inset:-13px -8px}
+.m1.mono .m1-fbot{flex-wrap:nowrap;align-items:center;gap:12px;margin-top:30px;padding-top:18px;font-size:clamp(11.5px,calc(3.2 * var(--u)),13px)}
+.m1.mono .m1-flang{white-space:nowrap}
+
+/* ---------- Home: the first screen ----------
+   Header, film, what the company is, the news line. Its five gaps are one measure (--g): what the window leaves over
+   when everything else has its place, shared out — never less than 2.6, never more than 6.4 hundredths of the width. A
+   window with less room than that simply goes on below its edge; in one with more, the next section shows. */
+.m1.mono-home .b-pin,.m1.mono-home.fit .b-pin{min-height:0;--g:clamp(calc(2.6 * var(--u)),calc((var(--vh,720) * 1px - 172px - 110.6 * var(--u)) / 5.3),calc(6.4 * var(--u)))}
+/* (without the news line — the English page, or once it is closed — its room goes to the same gaps, up to 9 hundredths:
+   the first screen keeps its height, and what follows stays where it is) */
+.m1.mono-home .b-pin:has(.b-news.gone),.m1.mono-home.fit .b-pin:has(.b-news.gone){--g:clamp(calc(3.4 * var(--u)),calc((var(--vh,720) * 1px - 68px - 112 * var(--u)) / 4.5),calc(9 * var(--u)))}
+.m1.mono-home.live .b-txt{transition:padding .8s var(--ex)}
+.m1.mono-home.live .b-say{transition:margin-top .8s var(--ex)}
+.m1.mono-home.live .b-abp{transition:opacity 1s var(--qt) 2s,transform 1.2s var(--ex) 2s,margin-top .8s var(--ex)}
+.m1.mono-home .b-txt{padding-top:calc(1.2 * var(--g));padding-bottom:calc(1.6 * var(--g))}
+.m1.mono-home .b-abl .m1-tag{font-size:calc(8.4 * var(--u))}
+.m1.mono-home .b-say{margin-top:calc(.8 * var(--g))!important;line-height:1.34}
+.m1.mono-home .b-abp{margin-top:calc(.9 * var(--g))!important;line-height:1.6}
+/* (the news line: the label, the day and what it can do on one line, each 44 px to the finger; the headline under it. It
+   has no countdown here: the line over it is its own border, whole) */
+.m1.mono-home .b-news,.m1.mono-home.fit .b-pin .b-news{margin:0 var(--px);padding:4px 0 calc(.8 * var(--g));gap:0 12px;max-height:240px;overflow:clip;border-top-color:var(--b)}
+.m1.mono-home .b-news .pl{display:none}
+.m1.mono-home .b-news .lb,.m1.mono-home .b-news .dt{line-height:40px}
+.m1.mono-home .b-news .dt{opacity:1}
+.m1.mono-home .b-news button{position:relative;padding:0;line-height:40px;opacity:1}
+.m1.mono-home .b-news button::after{content:"";position:absolute;inset:-2px -6px}
+.m1.mono-home .b-news button.x{padding-left:2px}
+.m1.mono-home .b-news button.nx{width:28px;height:40px;padding:0;justify-content:center}
+.m1.mono-home .b-news a{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;min-height:44px;font-size:calc(4 * var(--u));line-height:1.42}
+.m1.mono-home .b-news a svg{margin-top:.3em}
+.m1.mono-home.live .b-news.gone{max-height:0;padding-top:0;padding-bottom:0;border-top-color:transparent;transition:max-height .8s var(--ex),padding .8s var(--ex),opacity .3s var(--qt),border-color .3s}
+.m1.mono-home:not(.live) .b-news.gone{display:none}
+
+/* ---------- Home: YouTube Originals ----------
+   As in a wider window: one poster, and beside it the names (the phone had a column of small posters whose right half
+   stood empty). The five names share the poster's height, a finger's height each; the channels take turns while they are
+   in sight, a touch chooses one (motion/home.js). */
+.m1.mono-home .b-ytb{display:grid;grid-template-columns:calc(41 * var(--u)) minmax(0,1fr);column-gap:calc(4 * var(--u));margin-top:calc(8 * var(--u))}
+.m1.mono-home .b-yp{display:block;grid-column:1;grid-row:1}
+.m1.mono-home .b-yl{grid-column:2;grid-row:1}
+.m1.mono-home .b-yr .th{display:none}
+.m1.mono-home .b-yr .rw{min-height:38px;padding:0}
+.m1.mono-home .b-yr .nm{font-size:calc(4.45 * var(--u));line-height:1.28}
+.m1.mono-home .h-hd .rg{margin-top:calc(2.6 * var(--u))!important}
+.m1.mono-home .h-desc{margin-top:calc(5 * var(--u))!important}
+
+/* ---------- Home: the lineup, the close ---------- */
+.m1.mono-home .b-lin{padding-top:calc(15 * var(--u));padding-bottom:calc(15 * var(--u))}
+.m1.mono-home .b-lb{margin-top:calc(9 * var(--u))}
+.m1.mono-home .h-ct{padding-bottom:calc(6 * var(--u))}
+.m1.mono-home .h-cts{--hu:min(var(--u),6px);height:calc(84 * var(--hu))}
+/* (the slab moves a little against the page as it scrolls: it is longer than the block at both ends, and stands far
+   enough to the right that it never reaches the label's closing stroke) */
+.m1.mono-home .h-ct .m1-slabw{left:auto;right:calc(11 * var(--hu));top:-20%;height:130%;width:calc(30 * var(--hu))}
+.m1.mono-home .h-vtw{top:auto;bottom:calc(36 * var(--hu))}
+.m1.mono-home .h-ctlab{bottom:calc(8 * var(--hu))}
+.m1.mono-home .h-ctlab .m1-tag{font-size:min(calc(26 * var(--hu)),calc((calc(100 * var(--u)) - 2 * var(--px)) / (3.349 + .26)))}
+.m1.mono-home .h-ctx{padding-top:calc(7 * var(--u))}
+.m1.mono-home .h-btns{gap:14px;margin-top:calc(5.4 * var(--u))!important}
+
+/* ---------- About ----------
+   The three cards side by side, made small (user, 2026-11-14: one under the other makes a phone page long and heavy —
+   "요소를 작게 줄여서 가로로"), the two lines of each breaking at the same place on every phone; the history's works in
+   two columns, each row set from its top. */
+.mono-about .m1-panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:calc(7 * var(--u))}
+.mono-about .m1-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding:calc(3 * var(--u)) calc(1.6 * var(--u)) calc(3.2 * var(--u))}
+.mono-about .m1-panel .k b{font-size:calc(4.4 * var(--u))}
 .mono-about .m1-panel .fm{height:calc(15 * var(--u));margin:calc(3.4 * var(--u)) 0 calc(3 * var(--u))}
-.mono-about .m1-panel .w{grid-row:3;font-size:calc(5.3 * var(--u))}
-.mono-about .m1-panel .vd,.mono-about[lang=en] .m1-panel .vd{grid-row:4;grid-column:1 / -1;justify-self:start;writing-mode:horizontal-tb;padding-top:calc(2.2 * var(--u));font-size:max(11.5px,calc(2.9 * var(--u)));line-height:1.5;letter-spacing:-.03em;white-space:normal;word-break:keep-all}
+.mono-about .m1-panel .w{grid-row:3;font-size:calc(5.8 * var(--u))}
+.mono-about .m1-panel .vd,.mono-about[lang=en] .m1-panel .vd{grid-row:4;grid-column:1 / -1;justify-self:start;writing-mode:horizontal-tb;padding-top:calc(2 * var(--u));font-size:calc(3.06 * var(--u));line-height:1.5;letter-spacing:-.035em;white-space:normal;word-break:keep-all}
 .mono-about .m1-panel .vd br{display:none}
+.m1.mono-about .m1-stmt{padding-bottom:calc(15 * var(--u))}
+.m1.mono-about .m1-say{font-size:calc(6.25 * var(--u))}
 .mono-about .m1-yr{padding:calc(3 * var(--u)) 0 calc(5 * var(--u))}
 .mono-about .m1-yr h3{font-size:calc(12 * var(--u))}
 .mono-about .m1-ents{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;margin-top:calc(3.4 * var(--u))!important}
-.mono-about .m1-ent{gap:calc(2.4 * var(--u));padding:calc(2 * var(--u)) 0}
-.mono-about .m1-ent .th{width:calc(7.4 * var(--u))}
+.mono-about .m1-ent{align-items:flex-start;gap:calc(2.6 * var(--u));padding:calc(2.2 * var(--u)) 0}
+.mono-about .m1-ent.found{align-items:center}
+.mono-about .m1-ent .th{width:calc(8 * var(--u))}
 .mono-about .m1-ent .ch{font-size:11.5px}
-.mono-about .m1-ent .pg{font-size:max(13px,calc(3.4 * var(--u)));word-break:keep-all}
-.mono-business .m1-area{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:calc(4.5 * var(--u));align-items:end;padding:calc(4.4 * var(--u)) 0 calc(6.4 * var(--u))}
+.mono-about .m1-ent .pg{font-size:max(13px,calc(3.45 * var(--u)));word-break:keep-all}
+.m1.mono-about .m1-ngrid{column-gap:14px;row-gap:calc(9 * var(--u))}
+
+/* ---------- Business: the names on one line of their own beside the numbers; the pipe's lines follow its lean ---------- */
+.mono-business .m1-area{display:grid;column-gap:0;align-items:end;padding:calc(4.4 * var(--u)) 0 calc(6.4 * var(--u))}
+.m1.mono-business .m1-g12.m1-area{grid-template-columns:calc(16 * var(--u)) minmax(0,1fr)}
 .mono-business .m1-g12.m1-area > .no{grid-column:1!important;font-size:calc(12 * var(--u));line-height:.86}
 .mono-business .m1-g12.m1-area > .en{grid-column:2!important;margin-top:0!important;font-size:calc(7.2 * var(--u))}
 .mono-business .m1-area .bd{margin-top:calc(4.4 * var(--u))}
-.mono .m1-fnav{justify-content:space-between;gap:8px 10px}
+.m1.mono-business .m1-areas{margin-top:calc(9 * var(--u))}
+/* (key words: the stroke stands between two of them, never at the start of a line — each has its stroke before it, and
+   the list's left edge cuts off the ones a line begins with) */
+.m1.mono-business .m1-kws{--kg:calc(1.7em + 1.5px);margin-left:calc(-1 * var(--kg));clip-path:inset(-4px 0 -4px var(--kg))}
+.mono-business .m1-kws li::before{content:"";width:1.5px;height:1.05em;margin:0 .85em;background:currentColor;transform:skewX(25.15deg)}
+.m1.mono-business .m1-pipeb{padding-top:calc(15 * var(--u));padding-bottom:calc(15 * var(--u))}
+.m1.mono-business .m1-tube{margin-top:calc(9 * var(--u))}
+.m1.mono-business .m1-tube > div{justify-content:flex-start;padding-left:calc(6.4 * var(--u))}
+.m1.mono-business .m1-pcta{margin-top:calc(6 * var(--u))}
+
+/* ---------- Works: the first screen has said the name; the years begin at its foot ---------- */
+.m1.mono-works .m1-wsec{padding-top:0;border-top:0}
+.m1.mono-works .m1-whead{display:none}
+.m1.mono-works .m1-wall{margin-top:0}
+.m1.mono-works .m1-wyh .tg{width:44px;height:44px}
+.m1.mono-works .m1-wgrid,.m1.mono-works .m1-wy.now .m1-wgrid{gap:calc(6.4 * var(--u)) 14px;margin-top:calc(5.6 * var(--u))}
+
+/* ---------- News: the same — a year, and under it each headline beside its day ---------- */
+.m1.mono-news .m1-hist{padding-top:0;border-top-color:var(--b)}
+.m1.mono-news .m1-hside{display:none}
+.m1.mono-news .m1-hlist{margin-top:0;border-top:0}
+.m1.mono-news .m1-nyr.fst{display:block}
+.m1.mono-news .m1-nyr{padding:calc(4.4 * var(--u)) 0 calc(4.6 * var(--u));border-bottom-color:var(--ln);font-size:calc(17 * var(--u));line-height:.86}
+.m1.mono-news .m1-nyr:not(.fst){border-top:1px solid var(--b)}
+.m1.mono-news .m1-nrow{grid-template-columns:calc(18 * var(--u)) minmax(0,1fr);gap:0;padding:calc(4.6 * var(--u)) 0 calc(4.8 * var(--u))}
+.m1.mono-news .m1-nrow .dt{grid-column:1;grid-row:1;align-self:start;font-size:calc(7 * var(--u));line-height:calc(6.4 * var(--u))}
+.m1.mono-news .m1-nrow .hl{grid-column:2;grid-row:1}
+.m1.mono-news .m1-nrow h2{font-size:calc(4.4 * var(--u));line-height:calc(6.4 * var(--u));font-weight:600}
+.m1.mono-news .m1-nrow .src{margin-top:calc(2.2 * var(--u))!important;padding-right:28px;font-size:11.5px;line-height:16px}
+.m1.mono-news .m1-go{grid-column:2;grid-row:1;align-self:end;justify-self:end;width:16px;height:16px;border:0;border-radius:0;background:none}
+.m1.mono-news.live .m1-nrow:hover .m1-go{background:none;color:var(--b)}
+
+/* ---------- a news article ---------- */
+.m1.mono-article .m1-atitle{margin-top:calc(6 * var(--u))}
+.m1.mono-article .m1-aback{margin-top:calc(8 * var(--u))}
+
+/* ---------- Contact ---------- */
+.m1.mono-contact .m1-crows{margin-top:calc(7 * var(--u))}
+.m1.mono-contact .m1-dir{margin-top:calc(6.4 * var(--u))}
+.m1.mono-contact .m1-way .t{display:block}
+.m1.mono-contact[lang=en] .m1-way{font-size:calc(4.15 * var(--u))}
+.m1.mono-contact a.m1-fit{margin:-6px 0;padding:6px 0}
+.m1.mono-contact a.m1-btn.sm{font-size:clamp(11.5px,calc(3.45 * var(--u)),14px)}
+.m1.mono-contact .m1-osm a::before{content:"";position:absolute;inset:-14px -8px}
 }
+/* the poster seen large, on a phone: its lines and its buttons stand on the page's margins too */
+@media (max-width: 760px){.pv .pv-cap{width:calc(100vw - 2 * var(--px))}}

@@ -26,8 +26,11 @@ export function Tag({ text, cls = "", ...rest }: { text: string; cls?: string } 
 /** a text with "|" where its lines end on a phone; in a wider window it runs on as one */
 export const phoneLines = (s: string) => s.split("|").map((x, i) => <Fragment key={i}>{i > 0 && <br className="pbr" />}{x}</Fragment>);
 
-/** a text whose words are kept whole on a phone: "551-17", "Gangseo-gu" are not broken at their hyphen (extra.css, .wk) */
-export const wholeWords = (s: string) => s.split(" ").map((w, i) => <Fragment key={i}>{i > 0 && " "}{/\w-\w/.test(w) ? <span className="wk">{w}</span> : w}</Fragment>);
+/** a text whose words are kept whole on a phone: "551-17", "Gangseo-gu", "에이비오·아틀라스," are not broken at their hyphen
+ *  or dot (extra.css, .wk) — a long chain of names still is. The rest of the text stays in one piece, so that it is set
+ *  exactly as it was. */
+export const wholeWords = (s: string) =>
+  s.split(/(\S*(?:\w-\w|\S·\S)\S*)/).map((w, i) => (i % 2 && w.length < 16 ? <span key={i} className="wk">{w}</span> : w));
 
 /** KOR / ENG: the language one reads in bold, the other a link to the same page in it */
 export function LangSwitch({ lang, path, tab, onGo }: { lang: Lang; path: string; tab?: number; onGo?: () => void }) {

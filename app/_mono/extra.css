@@ -498,6 +498,7 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
    two or three lines has them equally long) */
 .m1.mono p,.m1.mono h3{text-wrap:balance;text-wrap:pretty}
 .m1.mono h1,.m1.mono h2,.m1.mono .ti,.m1.mono .pg,.m1.mono .m1-addr,.m1.mono .h-ctx p,.m1.mono .b-news a > span,.m1.mono .m1-finfo p{text-wrap:balance}
+.m1.mono .m1-ititle{text-wrap:wrap;text-wrap:pretty}
 
 /* ---------- a tab's first screen ----------
    The header on its own white strip; under it the slab, from the strip's lower edge out through the right one; at the
@@ -669,8 +670,6 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 .m1.mono-contact a.m1-fit{margin:-6px 0;padding:6px 0}
 .m1.mono-contact a.m1-btn.sm{font-size:clamp(11.5px,calc(3.45 * var(--u)),14px)}
 .m1.mono-contact .m1-osm a::before{content:"";position:absolute;inset:-14px -8px}
-/* (the English address is longer than the map is wide: it takes two lines on its label) */
-.mono-contact[lang=en] .m1-pin .tb{width:max-content;max-width:calc(46 * var(--u));white-space:normal}
 }
 /* the poster seen large, on a phone: its lines and its buttons stand on the page's margins too */
 @media (max-width: 760px){.pv .pv-cap{width:calc(100vw - 2 * var(--px))}}

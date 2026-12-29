@@ -9,7 +9,7 @@
 // would have moved the page under the reader's finger (2026-12-29).
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowR, ArrowUR } from "../parts";
+import { ArrowR, ArrowUR, wholeWords } from "../parts";
 import { HOME, NOTICE, hrefOf, type Lang } from "../content";
 import { dateParts, isCurrent, type NoticeItem } from "../data";
 
@@ -105,7 +105,7 @@ export default function HomeNews({ lang, news = NONE }: { lang: Lang; news?: Not
   const url = (n.externalUrl ?? "").trim();
   const inner = (
     <>
-      <span>{words.slice(0, -2).join(" ")} <span className="nb">{words.slice(-2).join(" ")}</span></span>
+      <span>{wholeWords(words.slice(0, -2).join(" "))} <span className="nb">{words.slice(-2).join(" ")}</span></span>
       <ArrowUR />
     </>
   );

@@ -5,7 +5,7 @@ import { Fragment } from "react";
 import MonoRoot from "../MonoRoot";
 import Hero from "../Hero";
 import Footer from "../Footer";
-import { ArrowUR, Tag, vars } from "../parts";
+import { ArrowUR, Tag, vars, wholeWords } from "../parts";
 import { HERO, NEWS, TAGW, hrefOf, type Lang } from "../content";
 import { dateParts, getNewsItems, sourceOf } from "../data";
 
@@ -49,9 +49,9 @@ export default async function NewsView({ lang }: { lang: Lang }) {
                       <div className="hl">
                         <h2 data-m="rise" style={vars({ "--d": ".1s" })}>
                           {external ? (
-                            <a href={href} target="_blank" rel="noopener noreferrer">{n.title}</a>
+                            <a href={href} target="_blank" rel="noopener noreferrer">{wholeWords(n.title)}</a>
                           ) : (
-                            <Link href={href}>{n.title}</Link>
+                            <Link href={href}>{wholeWords(n.title)}</Link>
                           )}
                         </h2>
                         <p className="src" data-m="fade" style={vars({ "--d": ".35s" })}>{sourceOf(n, t.site)}</p>

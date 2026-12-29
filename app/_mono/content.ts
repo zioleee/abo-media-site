@@ -22,8 +22,8 @@ export function hrefOf(lang: Lang, path: string) {
 export const LOGO = "/mono/logo-h.png"; // mark + wordmark, 479 x 72 (the mark ends at 185, the wordmark runs 210..479)
 
 export const UI = {
-  ko: { home: "ABO MEDIA 홈", nav: "주 메뉴", footNav: "푸터 메뉴", menu: "메뉴", menuOpen: "메뉴 열기", menuClose: "메뉴 닫기", now: "KOR", other: "ENG" },
-  en: { home: "ABO MEDIA Home", nav: "Main menu", footNav: "Footer menu", menu: "Menu", menuOpen: "Open menu", menuClose: "Close menu", now: "ENG", other: "KOR" },
+  ko: { home: "ABO MEDIA 홈", nav: "주 메뉴", footNav: "푸터 메뉴", menu: "메뉴", menuOpen: "메뉴 열기", menuClose: "메뉴 닫기" },
+  en: { home: "ABO MEDIA Home", nav: "Main menu", footNav: "Footer menu", menu: "Menu", menuOpen: "Open menu", menuClose: "Close menu" },
 };
 
 export const FOOTER = {

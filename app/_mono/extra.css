@@ -603,15 +603,17 @@ html.js .mono:not(.live):not(.still){visibility:hidden;animation:pg-show 0s line
 
 /* ---------- About ----------
    The three cards side by side, made small (user, 2026-11-14: one under the other makes a phone page long and heavy —
-   "요소를 작게 줄여서 가로로"); the history's works in two columns, each row set from its top. */
-.mono-about .m1-panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:calc(7 * var(--u))}
-.mono-about .m1-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding:calc(3 * var(--u)) calc(2 * var(--u)) calc(3.2 * var(--u))}
+   "요소를 작게 줄여서 가로로"), the two lines of each breaking at the same place on every phone; the history's works in
+   two columns, each row set from its top. */
+.mono-about .m1-panels{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:calc(7 * var(--u))}
+.mono-about .m1-panel{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr;padding:calc(3 * var(--u)) calc(1.6 * var(--u)) calc(3.2 * var(--u))}
 .mono-about .m1-panel .k b{font-size:calc(4.4 * var(--u))}
 .mono-about .m1-panel .fm{height:calc(15 * var(--u));margin:calc(3.4 * var(--u)) 0 calc(3 * var(--u))}
 .mono-about .m1-panel .w{grid-row:3;font-size:calc(5.8 * var(--u))}
 .mono-about .m1-panel .vd,.mono-about[lang=en] .m1-panel .vd{grid-row:4;grid-column:1 / -1;justify-self:start;writing-mode:horizontal-tb;padding-top:calc(2 * var(--u));font-size:calc(3.06 * var(--u));line-height:1.5;letter-spacing:-.035em;white-space:normal;word-break:keep-all}
 .mono-about .m1-panel .vd br{display:none}
 .m1.mono-about .m1-stmt{padding-bottom:calc(15 * var(--u))}
+.m1.mono-about .m1-say{font-size:calc(6.25 * var(--u))}
 .mono-about .m1-yr{padding:calc(3 * var(--u)) 0 calc(5 * var(--u))}
 .mono-about .m1-yr h3{font-size:calc(12 * var(--u))}
 .mono-about .m1-ents{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:14px;margin-top:calc(3.4 * var(--u))!important}
